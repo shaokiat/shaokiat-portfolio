@@ -10,33 +10,28 @@ const experiences = [
         period: "Jul 2023 – Present",
         groups: [
             {
-                label: "Custom Opencode Skills for ML Delivery",
+                label: "Predictive Maintenance Platform",
                 bullets: [
-                    "Built customized skills in Opencode to run full end-to-end modeling and deployment workflows on GCP, from data validation through training to production deployment, with guardrails to keep AI-assisted output at production quality. Cut model onboarding from ~2 weeks to 4 days, about 3x faster.",
+                    "Built a time-series model from raw sensor data to production, predicting part failure within a tight error tolerance. Then spent months earning the right for anyone to actually trust the model's output. Now live across multiple workstations, validated by the global SPARES team.",
+                    "Also built a config-driven data validation pipeline after finding the same data-quality bottleneck recurring across sites. Adopted by several data scientists, cutting iteration time significantly.",
                 ]
             },
             {
-                label: "Predictive Maintenance Platform",
+                label: "LLM Data-Validation Agent (Google ADK)",
                 bullets: [
-                    "Built a model that tells engineers when a part is about to fail. Then spent two months earning the right for anyone to actually trust it. Now live across 3 workstations, ~$2M/year in realized savings, validated by the global SPARES team.",
+                    "Owned the agent architecture and tool design, including when a rule should decide versus when it goes to a human. Scoped for deployment by Micron's infra team.",
+                ]
+            },
+            {
+                label: "Agent-Driven ML Workflows (Opencode)",
+                bullets: [
+                    "Built custom Opencode skills as automation and guardrails across data validation, modeling, and deployment, with human checkpoints at the decisions that matter.",
                 ]
             },
             {
                 label: "Computer Vision Defect Detection",
                 bullets: [
-                    "Led a 6-person team across 4 countries to build and deploy a production vision-inference pipeline for photolithography defect detection, generating our own training data for defects too rare to have enough real examples of.",
-                ]
-            },
-            {
-                label: "Self-Serve Labeling Platform",
-                bullets: [
-                    "Built a 4-week prototype to unblock engineers from waiting on a data scientist for every label. It worked so well it became the production system, unplanned.",
-                ]
-            },
-            {
-                label: "IIoT Edge Systems",
-                bullets: [
-                    "Architected the sensor pipeline from scratch: air-gapped edge devices, real-time ingestion, zero prior infrastructure to build on.",
+                    "Led ML strategy as project lead for a 6-person team across 4 countries, owning problem framing and model selection for a production defect-detection platform. GKE deployment coordinated with MLEs and SAs.",
                 ]
             }
         ],
