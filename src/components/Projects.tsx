@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, ArrowRight, BarChart3, Brain, BookOpen } from "lucide-react";
+import { Github, ExternalLink, ArrowRight, BarChart3, Brain, BookOpen } from "lucide-react";
 
 interface Project {
     title: string;
@@ -13,7 +13,7 @@ interface Project {
     cta?: {
         label: string;
         link: string;
-        type: "blog" | "github";
+        type: "blog" | "github" | "live";
     };
 }
 
@@ -21,25 +21,25 @@ const projects: Project[] = [
     {
         title: "Configent",
         problem:
-            "Every RAG agent I'd built was single-purpose. New client meant new code. That doesn't scale past one demo.",
+            "New client, new RAG agent, zero new code. One YAML file per tenant.",
         built:
-            "A config-driven multi-tenant RAG platform: FastAPI, pgvector, SSE streaming, Next.js. Persona, knowledge base and retrieval settings are all config, not code. Built end-to-end, AI-assisted, in about a week.",
-        tags: ["FastAPI", "pgvector", "RAG", "SSE Streaming", "Next.js", "Multi-tenant Architecture"],
+            "Multi-tenant RAG platform with a LangGraph support agent. Native citations, groundedness-gated escalation to a human ticket, per-tenant rate limits and spend budgets, and cost tracing on every model call.",
+        tags: ["LangGraph", "RAG", "pgvector", "Human-in-the-loop", "Multi-tenant", "FastAPI", "Next.js"],
         icon: <Brain className="w-10 h-10 text-purple-400" />,
         accent: "text-purple-400",
         cta: {
             label: "View Live",
             link: "https://shaokiat.github.io/configent/",
-            type: "github",
+            type: "live",
         },
     },
     {
         title: "agentic-cookbook",
         problem:
-            "Every agent I built started as a one-off script with its own harness. I wanted one place to iterate on agent patterns instead of rebuilding it each time.",
+            "A walkthrough of agentic architectures, built on raw tool-use APIs.",
         built:
-            "A collection of agents built directly on raw tool-use APIs, not framework abstractions. Includes theta-agent, an autonomous options research agent with live market data via yfinance and persistent memory across sessions. Each new agent tests a different pattern before I decide what's worth production-hardening.",
-        tags: ["Anthropic API", "Tool Use", "AI Agents", "Python", "Options Greeks"],
+            "Covers ReAct, plan-and-execute, memory, multi-agent fan-out, evals and self-hosted inference on vLLM. Full agents include text-to-SQL, a LangGraph options screener with human-in-the-loop, and a deep-research agent.",
+        tags: ["Anthropic API", "LangGraph", "ReAct", "Multi-agent", "Text-to-SQL", "Evals", "vLLM"],
         icon: <BarChart3 className="w-10 h-10 text-blue-400" />,
         accent: "text-blue-400",
         cta: {
@@ -51,10 +51,10 @@ const projects: Project[] = [
     {
         title: "Technical Blog",
         problem:
-            "Solutions engineering is half communication: explaining systems clearly to people who didn't build them.",
+            "Study guides and write-ups from my own projects and certifications.",
         built:
-            "Write-ups on data science, AI and software engineering, based on my own projects and experiments.",
-        tags: ["Technical Writing", "AI", "Data Science"],
+            "Newest is a hands-on CKAD prep guide: an 8-phase learning path, self-checking labs, and scenarios like ML model serving, canary releases and a timed mock interview. Also covers GCP Cloud Architect, GenAI agents and ML engineering.",
+        tags: ["Kubernetes", "CKAD", "GCP", "GenAI Agents", "ML Engineering"],
         icon: <BookOpen className="w-10 h-10 text-green-400" />,
         accent: "text-green-400",
         cta: {
@@ -70,17 +70,14 @@ export default function Projects() {
         <section id="projects" className="py-20 relative">
             <div className="absolute inset-0 bg-blue-900/5 -skew-y-3 -z-10" />
 
-            <div className="container mx-auto px-6">
+            <div className="container mx-auto px-6 max-w-6xl">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4">Technical Projects</h2>
-                    <p className="text-gray-300 max-w-2xl mx-auto">
-                        Side projects, each one starting from a real problem.
-                    </p>
+                    <h2 className="text-3xl md:text-5xl font-bold">Technical Projects</h2>
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -135,6 +132,7 @@ export default function Projects() {
                                         }`}
                                 >
                                     {project.cta.type === "github" && <Github className="w-4 h-4" />}
+                                    {project.cta.type === "live" && <ExternalLink className="w-4 h-4" />}
                                     {project.cta.label}
                                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                                 </a>

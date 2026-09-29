@@ -17,9 +17,9 @@ const inter = Inter({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  title: "Shao Kiat | Forward Deployed Engineer",
+  title: "Shao Kiat | AI Engineer",
   description:
-    "Shao Kiat is a forward deployed / solutions engineer focused on AI. AI engineer at Micron shipping production ML and LLM systems on GCP, from stakeholder discovery to deployed infrastructure.",
+    "Shao Kiat is an AI engineer at Micron shipping production ML and LLM systems on GCP, from stakeholder discovery to deployed infrastructure. Exploring forward deployed and solutions engineering roles in AI.",
   keywords: [
     "Forward Deployed Engineer",
     "Solutions Engineer",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     icon: `${basePath}/icon.svg`,
   },
   openGraph: {
-    title: "Shao Kiat | Forward Deployed Engineer · AI",
+    title: "Shao Kiat | AI Engineer",
     description:
       "I build AI that makes it to production. Discovery to deployment: ML, LLMs and cloud infrastructure.",
     url: "https://shaokiat.github.io/shaokiat-portfolio",

@@ -11,18 +11,18 @@ export default function Hero() {
     return (
         <section className="relative overflow-hidden py-20 md:py-28">
             {/* Background Gradients */}
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl -z-10 animate-pulse delay-1000" />
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl -z-10" />
 
             <div className="container mx-auto px-6 z-10 max-w-5xl">
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-center">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.5 }}
                         className="relative mx-auto md:mx-0 shrink-0 order-1 md:order-2"
                     >
-                        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-2xl opacity-50 animate-pulse" />
+                        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-2xl opacity-50" />
                         <Image
                             src={`${basePath}/profile.jpg`}
                             alt="Shao Kiat"
@@ -63,9 +63,8 @@ export default function Hero() {
                             <span className="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
                                 Shao Kiat
                             </span>
-                            . My predictive maintenance model runs inside Micron&apos;s
-                            fabs. Getting it built was the easy part. Getting engineers to
-                            trust it over their own instincts took longer.
+                            , an AI engineer at Micron building production AI for
+                            semiconductor manufacturing.
                         </p>
 
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 text-sm text-gray-300 mb-2">

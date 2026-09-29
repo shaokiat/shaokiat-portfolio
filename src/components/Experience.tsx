@@ -12,30 +12,30 @@ const experiences = [
             {
                 label: "Predictive Maintenance Platform",
                 bullets: [
-                    "Built a time-series model from raw sensor data to production, predicting part failure within a tight error tolerance. Then spent months earning the right for anyone to actually trust the model's output. Now live across multiple workstations, validated by the global SPARES team.",
-                    "Also built a config-driven data validation pipeline after finding the same data-quality bottleneck recurring across sites. Adopted by several data scientists, cutting iteration time significantly.",
-                ]
-            },
-            {
-                label: "LLM Data-Validation Agent (Google ADK)",
-                bullets: [
-                    "Owned the agent architecture and tool design, including when a rule should decide versus when it goes to a human. Scoped for deployment by Micron's infra team.",
-                ]
-            },
-            {
-                label: "Agent-Driven ML Workflows (Opencode)",
-                bullets: [
-                    "Built custom Opencode skills as automation and guardrails across data validation, modeling, and deployment, with human checkpoints at the decisions that matter.",
+                    "Time-series model from raw sensor data to production on GCP.",
+                    "Config-driven data validation pipeline adopted by 5 data scientists across Singapore, Taiwan and Japan.",
                 ]
             },
             {
                 label: "Computer Vision Defect Detection",
                 bullets: [
-                    "Led ML strategy as project lead for a 6-person team across 4 countries, owning problem framing and model selection for a production defect-detection platform. GKE deployment coordinated with MLEs and SAs.",
+                    "Led 6 people across 4 countries. Shipped on GKE.",
+                ]
+            },
+            {
+                label: "LLM Data-Validation Agent (Google ADK)",
+                bullets: [
+                    "Designed the tools and human-escalation rules. Scoped for infra deployment.",
+                ]
+            },
+            {
+                label: "Agent-Driven ML Workflows (Opencode)",
+                bullets: [
+                    "Custom skills automating validation, modeling and deployment, with human checkpoints.",
                 ]
             }
         ],
-        skills: ["Python", "GKE", "GCP", "BigQuery", "SQL", "Computer Vision", "IIoT / Edge", "Solution Architecture", "Stakeholder Mgmt"]
+        skills: ["Python", "GCP", "GKE", "BigQuery", "Computer Vision"]
     },
     {
         role: "Software Engineer",
@@ -45,8 +45,9 @@ const experiences = [
             {
                 label: "Client Delivery",
                 bullets: [
-                    "Built a production digitalization platform from MPA Singapore's client specifications, handling the project from requirements through deployment.",
-                    "Set up CI/CD with GitHub Actions, automating testing and deployments for the team.",
+                    "Delivered MPA Singapore's digitalization platform end to end.",
+                    "Turned MPA's specifications into a scope the team could actually build.",
+                    "Set up CI/CD with GitHub Actions, automating tests and deployments.",
                 ]
             }
         ],
@@ -64,10 +65,7 @@ export default function Experience() {
                     viewport={{ once: true }}
                     className="mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4">Experience</h2>
-                    <p className="text-gray-300">
-                        Where I&apos;ve worked and what I shipped.
-                    </p>
+                    <h2 className="text-3xl md:text-5xl font-bold">Experience</h2>
                 </motion.div>
 
                 <div className="relative space-y-10">

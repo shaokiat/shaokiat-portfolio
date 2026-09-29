@@ -18,7 +18,6 @@ export default function Navbar() {
                     <Link href="#work" className="text-sm text-gray-300 hover:text-white transition-colors">How I Work</Link>
                     <Link href="#experience" className="text-sm text-gray-300 hover:text-white transition-colors">Experience</Link>
                     <Link href="#projects" className="text-sm text-gray-300 hover:text-white transition-colors">Projects</Link>
-                    <Link href="#skills" className="text-sm text-gray-300 hover:text-white transition-colors">Skills</Link>
                     <Link href="#contact" className="text-sm text-gray-300 hover:text-white transition-colors">Contact</Link>
                 </div>
 
