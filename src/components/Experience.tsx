@@ -1,9 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Calendar } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Briefcase, Calendar } from "lucide-react";
 
-const experiences = [
+type Group = { label: string; slug?: string; impact: string; ownership: string; stack: string[] };
+
+const experiences: { role: string; company: string; period: string; groups: Group[] }[] = [
     {
         role: "AI Engineer II",
         company: "Micron Semiconductor Asia",
@@ -11,31 +14,33 @@ const experiences = [
         groups: [
             {
                 label: "Predictive Maintenance Platform",
-                bullets: [
-                    "Time-series model from raw sensor data to production on GCP.",
-                    "Config-driven data validation pipeline adopted by 5 data scientists across Singapore, Taiwan and Japan.",
-                ]
+                slug: "predictive-maintenance",
+                impact: "Replaced fixed-schedule part replacement with wear predictions to maximize equipment utilization. Live on 10 workstations, scaling to 50 by FY2027, with ~USD 2M in realized annual savings.",
+                ownership: "Sole owner, from discovery to production.",
+                stack: ["Python", "scikit-learn", "BigQuery", "Cloud Run"]
+            },
+            {
+                label: "Agent-Driven ML Workflows",
+                slug: "agent-ml-workflow",
+                impact: "Cut onboarding of a new ML use case across 3 repos from ~3 weeks to ~1 week, with engineer approval at every stage.",
+                ownership: "Designed and built the agent skill architecture.",
+                stack: ["Opencode", "Agent Skills", "Human-in-the-loop", "Jira"]
+            },
+            {
+                label: "LLM Data-Validation Agent",
+                slug: "data-validation-agent",
+                impact: "Engineers now get the row and likely cause of a failed sensor file in 1–2 days, down from ~1 week of escalation to me. In UAT.",
+                ownership: "Self-initiated, sole builder.",
+                stack: ["Google ADK", "Gemini", "BigQuery", "Python"]
             },
             {
                 label: "Computer Vision Defect Detection",
-                bullets: [
-                    "Led 6 people across 4 countries. Shipped on GKE.",
-                ]
-            },
-            {
-                label: "LLM Data-Validation Agent (Google ADK)",
-                bullets: [
-                    "Designed the tools and human-escalation rules. Scoped for infra deployment.",
-                ]
-            },
-            {
-                label: "Agent-Driven ML Workflows (Opencode)",
-                bullets: [
-                    "Custom skills automating validation, modeling and deployment, with human checkpoints.",
-                ]
+                slug: "cv-defect-detection",
+                impact: "Brought automated defect detection to a high-compliance process, with inference 2x faster and no GPU. In late-stage production validation.",
+                ownership: "Project lead for 6 people across 4 countries. Owned the ML.",
+                stack: ["PyTorch", "YOLO", "GKE", "Streamlit"]
             }
-        ],
-        skills: ["Python", "GCP", "GKE", "BigQuery", "Computer Vision"]
+        ]
     },
     {
         role: "Software Engineer",
@@ -43,15 +48,12 @@ const experiences = [
         period: "Aug 2022 – Jul 2023",
         groups: [
             {
-                label: "Client Delivery",
-                bullets: [
-                    "Delivered MPA Singapore's digitalization platform end to end.",
-                    "Turned MPA's specifications into a scope the team could actually build.",
-                    "Set up CI/CD with GitHub Actions, automating tests and deployments.",
-                ]
+                label: "MPA Platform",
+                impact: "Delivered MPA Singapore's digitalization platform, with CI/CD automating tests and deployments.",
+                ownership: "Full stack developer. Met clients and ran demos on their actual bunker ships.",
+                stack: ["TypeScript", "GitHub Actions", "CI/CD"]
             }
-        ],
-        skills: ["TypeScript", "DevOps", "GitHub Actions", "Full Stack", "Client Delivery"]
+        ]
     }
 ];
 
@@ -98,34 +100,49 @@ export default function Experience() {
                                     {exp.company}
                                 </div>
 
-                                {/* Grouped bullet points */}
-                                <div className="space-y-5">
-                                    {exp.groups.map((group, gIdx) => (
-                                        <div key={gIdx}>
-                                            {group.label && (
-                                                <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-2">
-                                                    {group.label}
-                                                </p>
-                                            )}
-                                            <ul className="space-y-2">
-                                                {group.bullets.map((bullet, bIdx) => (
-                                                    <li key={bIdx} className="flex gap-2 text-sm text-gray-300 leading-relaxed">
-                                                        <span className="mt-1.5 shrink-0 w-1 h-1 rounded-full bg-blue-400" />
-                                                        {bullet}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Skill tags */}
-                                <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/5">
-                                    {exp.skills.map(skill => (
-                                        <span key={skill} className="px-2 py-0.5 rounded text-xs bg-blue-500/10 text-blue-300 border border-blue-500/10">
-                                            {skill}
-                                        </span>
-                                    ))}
+                                {/* One row per project; rows with a case study link to it */}
+                                <div className="space-y-1 -mx-3">
+                                    {exp.groups.map(group => {
+                                        const row = (
+                                            <>
+                                                <div className="flex items-center justify-between gap-4 mb-2">
+                                                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+                                                        {group.label}
+                                                    </p>
+                                                    {group.slug && (
+                                                        <span className="shrink-0 flex items-center gap-1 text-xs text-gray-400 group-hover/row:text-white transition-colors">
+                                                            Case study
+                                                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/row:translate-x-0.5" />
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <dl className="grid grid-cols-[4rem_1fr] gap-x-3 gap-y-1.5 text-sm leading-relaxed">
+                                                    <dt className="text-gray-400">Impact</dt>
+                                                    <dd className="text-white font-medium">{group.impact}</dd>
+                                                    <dt className="text-gray-400">Role</dt>
+                                                    <dd className="text-gray-300">{group.ownership}</dd>
+                                                </dl>
+                                                <div className="flex flex-wrap gap-2 mt-3">
+                                                    {group.stack.map(tech => (
+                                                        <span key={tech} className="px-2 py-0.5 rounded text-xs bg-blue-500/10 text-blue-300 border border-blue-500/10">
+                                                            {tech}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        );
+                                        return group.slug ? (
+                                            <Link
+                                                key={group.label}
+                                                href={`/experience/${group.slug}`}
+                                                className="group/row block px-3 py-3 rounded-lg hover:bg-white/5 transition-colors"
+                                            >
+                                                {row}
+                                            </Link>
+                                        ) : (
+                                            <div key={group.label} className="px-3 py-3">{row}</div>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </motion.div>

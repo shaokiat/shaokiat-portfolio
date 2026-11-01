@@ -15,10 +15,10 @@ export default function Navbar() {
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8">
-                    <Link href="#work" className="text-sm text-gray-300 hover:text-white transition-colors">How I Work</Link>
-                    <Link href="#experience" className="text-sm text-gray-300 hover:text-white transition-colors">Experience</Link>
-                    <Link href="#projects" className="text-sm text-gray-300 hover:text-white transition-colors">Projects</Link>
-                    <Link href="#contact" className="text-sm text-gray-300 hover:text-white transition-colors">Contact</Link>
+                    <Link href="/#work" className="text-sm text-gray-300 hover:text-white transition-colors">How I Work</Link>
+                    <Link href="/#experience" className="text-sm text-gray-300 hover:text-white transition-colors">Experience</Link>
+                    <Link href="/#projects" className="text-sm text-gray-300 hover:text-white transition-colors">Projects</Link>
+                    <Link href="/#contact" className="text-sm text-gray-300 hover:text-white transition-colors">Contact</Link>
                 </div>
 
                 <div className="flex items-center gap-4">

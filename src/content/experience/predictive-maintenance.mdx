@@ -1,0 +1,64 @@
+---
+title: "Predictive Maintenance Platform"
+slug: predictive-maintenance
+order: 1
+company: Micron Technology
+role: "Sole owner: discovery, modelling, production, adoption"
+status: "Live in production, 10 workstations, scaling to 50 by FY2027"
+stack: [Python, BigQuery, Cloud Run, scikit-learn, Angular]
+summary: "Replaced a one-size-fits-all part replacement schedule with wear-based predictions, and got process engineers to trust them enough to run parts longer."
+metrics:
+  - value: "~USD 2M"
+    label: "realised annual spares savings"
+  - value: "20%"
+    label: "utilisation gap found across the fleet"
+  - value: "0"
+    label: "production impact during validation"
+---
+
+## Problem
+
+- Parts were replaced on a fixed schedule, regardless of how hard each tool worked.
+- The least-used tools replaced parts with up to **20% less wear**.
+- Too early wastes parts. Too late scraps wafers, and the process engineer carries that risk.
+
+<Chart id="utilisation-gap" />
+
+## Solution architecture
+
+```mermaid
+flowchart LR
+    S[Tool sensor streams<br/>already on GCP] --> BQ[(BigQuery)]
+    BQ --> CR[Daily Cloud Run job<br/>features, wear model,<br/>alert threshold]
+    CR --> P[Prediction results]
+    P --> D[Angular dashboard<br/>daily maintenance planning]
+    CR -. bad data day .-> A[Alert to dev team]
+    class CR mine
+    class A muted
+    classDef mine fill:#3b0764,stroke:#c084fc,color:#f5f3ff
+    classDef muted fill:#1f2937,stroke:#6b7280,color:#d1d5db
+```
+
+*Figure 1: One daily batch job. Purple is the prediction job. Grey is the bad-data path.*
+
+```mermaid
+flowchart LR
+    B[Aggregate per<br/>maintenance cycle] --> C{Data quality<br/>check}
+    C -- bad data day --> X[Suppress today's predictions<br/>show yesterday's + alert dev team]
+    C -- ok --> D[Physics-informed features<br/>linear wear model]
+    D --> F[Conservative<br/>alert threshold]
+    F --> G[Dashboard]
+    class X muted
+    classDef muted fill:#1f2937,stroke:#6b7280,color:#d1d5db
+```
+
+*Figure 2: Inside the daily job. Grey is the bad-data path.*
+
+```mermaid
+flowchart LR
+    A["1. Prove the problem<br/>20% utilisation gap<br/>(data only, no model)"] --> B["2. Prove the model<br/>Unseen cycles within the<br/>agreed 5% error tolerance"]
+    B --> C["3. Prove it on the line<br/>One tool run to max predicted life<br/>Wafers inspected, ~2 months"]
+    C --> D["4. Phased rollout<br/>Same protocol per workstation"]
+```
+
+*Figure 3: The validation protocol, in the order each step was proven.*

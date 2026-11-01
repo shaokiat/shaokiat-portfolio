@@ -1,0 +1,62 @@
+---
+title: "LLM Data-Validation Agent"
+slug: data-validation-agent
+order: 3
+company: Micron Technology
+role: "Self-initiated, sole builder"
+status: "In user acceptance testing"
+stack: [Google ADK, Gemini, BigQuery, Python]
+summary: "An agent that tells engineers why their sensor file failed validation, so they can fix it themselves instead of waiting on me."
+metrics:
+  - value: "~1 week → 1–2 days"
+    label: "time to diagnose a bad file"
+  - value: "3"
+    label: "tools, one agent"
+  - value: "0"
+    label: "pass/fail decisions made by the model"
+---
+
+## Problem
+
+- Engineers upload messy sensor files. The validation pipeline said a file **failed**, never **why**.
+- Every bad file escalated to me, at **~1 week** per diagnosis. I was the bottleneck, so I started this myself.
+
+```mermaid
+flowchart TB
+    subgraph Before["Before: ~1 week"]
+        direction LR
+        B1[Engineer uploads file] --> B2[Fails validation<br/>no reason given]
+        B2 --> B3[Escalates to AI engineer]
+        B3 --> B4[Manual diagnosis]
+        B4 --> B5[Report back]
+        B5 --> B1
+    end
+    subgraph After["After: 1–2 days, self-serve"]
+        direction LR
+        A1[Engineer uploads file] --> A2[Agent diagnoses<br/>in one session]
+        A2 --> A3[Specific row +<br/>likely cause]
+        A3 --> A4[Engineer fixes<br/>and re-uploads]
+    end
+    Before ~~~ After
+    class A2 mine
+    classDef mine fill:#3b0764,stroke:#c084fc,color:#f5f3ff
+```
+
+*Figure 1: The diagnosis loop before and after. Purple is the agent's step.*
+
+## Solution architecture
+
+```mermaid
+flowchart LR
+    U[Engineer +<br/>sensor file] <--> AG((Agent<br/>Google ADK + Gemini))
+    AG <--> T1[File parser tool]
+    AG <--> T2[Database lookup tool]
+    AG <--> T3[Validation tool]
+    T2 --> DB[(BigQuery)]
+    T3 --> VP[Existing validation<br/>pipeline]
+    AG --> O[Structured diagnosis:<br/>row, field, likely cause]
+    class AG,T1,T2,T3 mine
+    classDef mine fill:#3b0764,stroke:#c084fc,color:#f5f3ff
+```
+
+*Figure 2: One agent, three tools. Purple is what I built. Blue already existed.*

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, Zap, Rocket, Users, TrendingUp } from "lucide-react";
+import { Search, Zap, Rocket, Users } from "lucide-react";
 
 const steps = [
     {
@@ -31,7 +31,7 @@ const steps = [
     {
         icon: <Users className="w-3.5 h-3.5" />,
         title: "Adopt",
-        proof: "Engineers act on alerts across 3 workstations.",
+        proof: "Engineers act on alerts across 10 workstations, scaling to 50 by FY2027.",
         se: "Adoption",
         dot: "bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.6)]",
         chip: "bg-orange-500/10 border-orange-500/20 text-orange-300",
@@ -80,20 +80,6 @@ export default function About() {
                         ))}
                     </ol>
                 </div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                    className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-white/10 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left"
-                >
-                    <TrendingUp className="w-8 h-8 text-green-400 shrink-0" />
-                    <p className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                        ~$2M / yr saved
-                    </p>
-                    <p className="text-sm text-gray-300 sm:ml-2">Confirmed by the global SPARES team</p>
-                </motion.div>
             </div>
         </section>
     );

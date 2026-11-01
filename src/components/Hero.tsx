@@ -87,7 +87,7 @@ export default function Hero() {
 
                         <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
                             <Link
-                                href="#work"
+                                href="/#work"
                                 className="px-8 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center gap-2 group"
                             >
                                 See how I work

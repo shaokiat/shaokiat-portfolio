@@ -1,0 +1,51 @@
+---
+title: "Agent-Driven ML Onboarding Workflow"
+slug: agent-ml-workflow
+order: 2
+company: Micron Technology
+role: "Designed and built the skill architecture"
+status: "In use by the team"
+stack: [Coding agent + custom skills, Jira, Git, Python ML framework]
+summary: "Turned a three-week manual process for onboarding new ML use cases into a one-week, agent-run workflow with engineer review at every stage."
+metrics:
+  - value: "~3 weeks → ~1 week"
+    label: "to onboard a new use case to production-ready"
+  - value: "3"
+    label: "repositories orchestrated"
+  - value: "Every stage"
+    label: "reviewed and approved by an engineer"
+---
+
+## Problem
+
+- Onboarding a new use case meant running a working framework by hand, stage by stage, across 3 repos.
+- **~3 weeks per use case**, and new engineers had to learn the whole sequence first.
+
+## Solution architecture
+
+```mermaid
+flowchart TB
+    E[AI engineer] <--> CA[Coding agent]
+    CA --> O[Orchestrator skill]
+    O --> J[Jira ticket]
+    O --> SP1[Data pipeline skill]
+    O --> SP2[Modelling skill]
+    O --> SP3[Inference / deployment skill]
+    SP1 --> R1[(Data pipeline repo)]
+    SP2 --> R2[(Modelling repo)]
+    SP3 --> R3[(Inference repo)]
+    class O,SP1,SP2,SP3 mine
+    classDef mine fill:#3b0764,stroke:#c084fc,color:#f5f3ff
+```
+
+*Figure 1: Skills on an existing coding agent. Purple is what I built. Blue already existed.*
+
+```mermaid
+flowchart LR
+    O[Orchestrator<br/>skill] --> S1[Data pipeline<br/>skill]
+    S1 -- review --> S2[Modelling<br/>skill]
+    S2 -- review --> S3[Inference<br/>skill]
+    S3 -- review --> D[Production<br/>ready]
+```
+
+*Figure 2: One onboarding run. An engineer approves each stage or sends it back for changes.*
