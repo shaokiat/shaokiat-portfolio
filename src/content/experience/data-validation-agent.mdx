@@ -3,7 +3,7 @@ title: "LLM Data-Validation Agent"
 slug: data-validation-agent
 order: 3
 company: Micron Technology
-role: "Self-initiated, sole builder"
+role: "Self-initiated, sole builder of the agent and its custom tools"
 status: "In user acceptance testing"
 stack: [Google ADK, Gemini, BigQuery, Python]
 summary: "An agent that tells engineers why their sensor file failed validation, so they can fix it themselves instead of waiting on me."
@@ -43,6 +43,16 @@ flowchart TB
 ```
 
 *Figure 1: The diagnosis loop before and after. Purple is the agent's step.*
+
+## What I built
+
+- A **Google ADK agent on Gemini** with **three custom tools** that diagnose a failed file in one session.
+
+| Tool | What it does |
+|---|---|
+| **File parser** | Reads the uploaded sensor file into structured rows |
+| **Database lookup** | Checks values against reference data in BigQuery |
+| **Validation** | Runs the existing validation pipeline, so the pass/fail call stays deterministic |
 
 ## Solution architecture
 

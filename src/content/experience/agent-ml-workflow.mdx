@@ -3,10 +3,10 @@ title: "Agent-Driven ML Onboarding Workflow"
 slug: agent-ml-workflow
 order: 2
 company: Micron Technology
-role: "Designed and built the skill architecture"
+role: "Designed and built the custom skill set"
 status: "In use by the team"
-stack: [Coding agent + custom skills, Jira, Git, Python ML framework]
-summary: "Turned a three-week manual process for onboarding new ML use cases into a one-week, agent-run workflow with engineer review at every stage."
+stack: [Opencode, Agent Skills, Human-in-the-loop, Jira, Git, Python]
+summary: "Built a set of custom skills that let a coding agent guide and complete the full ML use case onboarding, cutting it from three weeks to one with engineer review at every stage."
 metrics:
   - value: "~3 weeks → ~1 week"
     label: "to onboard a new use case to production-ready"
@@ -20,6 +20,17 @@ metrics:
 
 - Onboarding a new use case meant running a working framework by hand, stage by stage, across 3 repos.
 - **~3 weeks per use case**, and new engineers had to learn the whole sequence first.
+
+## What I built
+
+- A set of **custom agent skills** for Opencode that guide the engineer and complete each onboarding stage.
+
+| Skill | What it does |
+|---|---|
+| **Orchestrator** | Reads the Jira ticket, plans the run, hands off to each stage |
+| **Data pipeline** | Builds the use case's data pipeline in the pipeline repo |
+| **Modelling** | Sets up training and evaluation in the modelling repo |
+| **Inference / deployment** | Wires up serving in the inference repo |
 
 ## Solution architecture
 

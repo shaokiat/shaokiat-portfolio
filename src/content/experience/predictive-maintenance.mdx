@@ -18,13 +18,27 @@ metrics:
 
 ## Problem
 
-- Parts were replaced on a fixed schedule, regardless of how hard each tool worked.
-- The least-used tools replaced parts with up to **20% less wear**.
-- Too early wastes parts. Too late scraps wafers, and the process engineer carries that risk.
+- Two maintenance gaps: some parts **run to failure**, others are **replaced on a fixed schedule**.
+- This covers the fixed schedule: every 3 months or 1,000 hours, for every tool.
+
+> Like replacing brake discs by date. It measures how long you've had them, not how hard you've been driving.
+
+<Chart id="fixed-schedule" />
+
+## The gap
+
+- 30 replacement cycles across the fleet.
+- Up to **20% utilisation gap** between the least and most used tools.
 
 <Chart id="utilisation-gap" />
 
-## Solution architecture
+## Why it's hard
+
+- **Too early:** no benefit over the fixed schedule.
+- **Too late:** scrapped wafers.
+- The process engineer signs off on the risk.
+
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -41,18 +55,38 @@ flowchart LR
 
 *Figure 1: One daily batch job. Purple is the prediction job. Grey is the bad-data path.*
 
+- **Daily batch:** maintenance is planned daily and wear is a multi-week trend.
+- **Cloud Run job:** Cloud Functions hit runtime limits, GKE is overkill for one job.
+- **Bad data day:** predictions suppressed, engineers see yesterday's, dev team alerted.
+
+## Model decisions
+
+### Physics-informed features
+
 ```mermaid
 flowchart LR
-    B[Aggregate per<br/>maintenance cycle] --> C{Data quality<br/>check}
-    C -- bad data day --> X[Suppress today's predictions<br/>show yesterday's + alert dev team]
-    C -- ok --> D[Physics-informed features<br/>linear wear model]
-    D --> F[Conservative<br/>alert threshold]
-    F --> G[Dashboard]
-    class X muted
-    classDef muted fill:#1f2937,stroke:#6b7280,color:#d1d5db
+    PW[Power] --> R["Power / chamber pressure<br/>tracks the wear driver"]
+    CP[Chamber pressure] --> R
+    R --> I["Summed over the<br/>maintenance cycle"]
+    I --> M[Linear wear model]
+    class R,I mine
+    classDef mine fill:#3b0764,stroke:#c084fc,color:#f5f3ff
 ```
 
-*Figure 2: Inside the daily job. Grey is the bad-data path.*
+*Figure 2: Designed with process engineers. Comparable across tools and explainable.*
+
+### Linear models over tree ensembles
+
+- Parts are replaced before failure, so end-of-life is never in the training data.
+- Trees flatten out past the training range. Linear models follow the trend.
+
+<Chart id="extrapolation" />
+
+### Conservative threshold
+
+<Chart id="threshold" />
+
+## Earning engineer trust
 
 ```mermaid
 flowchart LR

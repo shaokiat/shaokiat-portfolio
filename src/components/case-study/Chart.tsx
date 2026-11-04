@@ -179,9 +179,10 @@ type LineSpec = {
     band?: { lower: number[]; upper: number[]; color: string; name: string };
     refLines?: { y: number; text: string; color: string; dashed?: boolean; below?: boolean }[];
     marker?: { x: number; y: number; text: string };
+    vLine?: { x: number; text: string };
 };
 
-function LineChart({ x, series, yLabel, xLabel, yMax, shadeX, band, refLines = [], marker }: LineSpec) {
+function LineChart({ x, series, yLabel, xLabel, yMax, shadeX, band, refLines = [], marker, vLine }: LineSpec) {
     const [ref, w] = useWidth();
     const [hover, setHover] = useState<number | null>(null);
     const ticks = niceTicks(yMax ?? Math.max(...series.flatMap(s => s.values), ...(band?.upper ?? [])));
@@ -222,6 +223,12 @@ function LineChart({ x, series, yLabel, xLabel, yMax, shadeX, band, refLines = [
                 {series.map(s => (
                     <path key={s.name} d={line(s.values)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={s.dashed ? "6 5" : undefined} />
                 ))}
+                {vLine && (
+                    <g>
+                        <line x1={px(vLine.x)} x2={px(vLine.x)} y1={M.t} y2={y(0)} stroke={C.critical} strokeWidth={1.5} strokeDasharray="6 4" />
+                        <text x={px(vLine.x) - 6} y={y(0) - 8} textAnchor="end" fontSize={12} fill={C.text}>{vLine.text}</text>
+                    </g>
+                )}
                 {marker && (
                     <g>
                         <circle cx={px(marker.x)} cy={y(marker.y)} r={5} fill={C.critical} stroke="#0b1120" strokeWidth={2} />
@@ -285,6 +292,20 @@ const range = (n: number) => Array.from({ length: n + 1 }, (_, i) => i);
 const pred = range(14).map(i => i * 7);
 
 const charts: Record<string, { title: string; note?: string; render: () => ReactNode }> = {
+    "fixed-schedule": {
+        title: "Same replacement date, different wear",
+        note: "Illustrative data",
+        render: () => (
+            <LineChart
+                x={range(13)} xLabel="Weeks since replacement" yLabel="% of part life used" yMax={100}
+                series={[
+                    { name: "Heavy-use tool", values: range(13).map(i => Math.round(i * 100 / 13)), color: C.orange },
+                    { name: "Light-use tool", values: range(13).map(i => Math.round(i * 80 / 13)), color: C.blue },
+                ]}
+                vLine={{ x: 13, text: "Fixed replacement (3 months)" }}
+            />
+        ),
+    },
     "utilisation-gap": {
         title: "Part life used at replacement, by tool (fixed schedule)",
         note: "Illustrative data",

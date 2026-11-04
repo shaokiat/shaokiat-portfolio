@@ -23,14 +23,14 @@ const experiences: { role: string; company: string; period: string; groups: Grou
                 label: "Agent-Driven ML Workflows",
                 slug: "agent-ml-workflow",
                 impact: "Cut onboarding of a new ML use case across 3 repos from ~3 weeks to ~1 week, with engineer approval at every stage.",
-                ownership: "Designed and built the agent skill architecture.",
+                ownership: "Built a set of custom skills that let a coding agent guide and complete the full onboarding.",
                 stack: ["Opencode", "Agent Skills", "Human-in-the-loop", "Jira"]
             },
             {
                 label: "LLM Data-Validation Agent",
                 slug: "data-validation-agent",
                 impact: "Engineers now get the row and likely cause of a failed sensor file in 1–2 days, down from ~1 week of escalation to me. In UAT.",
-                ownership: "Self-initiated, sole builder.",
+                ownership: "Self-initiated, sole builder of the ADK agent and its three custom tools.",
                 stack: ["Google ADK", "Gemini", "BigQuery", "Python"]
             },
             {
