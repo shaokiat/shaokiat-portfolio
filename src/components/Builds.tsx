@@ -1,4 +1,30 @@
+import fs from "node:fs";
+import path from "node:path";
+import { ImageIcon } from "lucide-react";
 import Reveal from "./Reveal";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+// Drop a screenshot at public/<file> and it replaces the placeholder on the next build.
+function Screenshot({ file, alt }: { file: string; alt: string }) {
+    const exists = fs.existsSync(path.join(process.cwd(), "public", file));
+    if (exists) {
+        return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+                src={`${basePath}/${file}`}
+                alt={alt}
+                className="mb-2 w-full aspect-[16/7] object-cover object-top rounded-lg border border-border"
+            />
+        );
+    }
+    return (
+        <div className="mb-2 w-full aspect-[16/7] rounded-lg border border-dashed border-border-hover bg-raised flex flex-col items-center justify-center gap-2 text-[13px] text-muted-foreground">
+            <ImageIcon className="w-5 h-5" aria-hidden="true" />
+            Screenshot coming soon
+        </div>
+    );
+}
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkClass = "text-accent hover:text-accent-hover transition-colors";
@@ -11,6 +37,7 @@ const features = [
         body: "Tracks spending from Singapore bank and PayLah! alerts. Rules first, an LLM for the rest.",
         stack: "Cloudflare Workers · Supabase Postgres · React · LLM via OpenRouter",
         link: { label: "View live →", href: "https://spendlah.app" },
+        screenshot: "projects/spendlah.png",
     },
     {
         name: "FnB Pulse",
@@ -18,6 +45,7 @@ const features = [
         statusColor: "text-warn",
         body: "34,742 F&B openings from ACRA. Matcha shops: 9 in 2025, 32 so far in 2026.",
         stack: "Python · ACRA data via data.gov.sg · hypothesis testing",
+        screenshot: "projects/fnb-pulse.png",
     },
 ];
 
@@ -63,6 +91,7 @@ export default function Builds() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {features.map((f) => (
                     <div key={f.name} className="bg-card border border-border rounded-xl px-[22px] py-5 flex flex-col gap-1.5">
+                        <Screenshot file={f.screenshot} alt={`${f.name} screenshot`} />
                         <div className="flex justify-between items-baseline gap-2">
                             <span className="text-[19px] font-bold">{f.name}</span>
                             <span className={`text-xs font-semibold ${f.statusColor}`}>● {f.status}</span>
