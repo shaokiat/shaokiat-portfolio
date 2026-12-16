@@ -36,7 +36,7 @@ const features = [
         statusColor: "text-good",
         body: "Tracks spending from Singapore bank and PayLah! alerts. Rules first, an LLM for the rest.",
         stack: "Cloudflare Workers · Supabase Postgres · React · LLM via OpenRouter",
-        link: { label: "View live →", href: "https://spendlah.app" },
+        link: { label: "Try the demo →", href: "https://app.spendlah.app/demo" },
         screenshot: "projects/spendlah.png",
     },
     {
