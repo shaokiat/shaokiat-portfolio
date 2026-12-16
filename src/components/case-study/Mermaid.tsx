@@ -13,7 +13,7 @@ export default function Mermaid({ chart }: { chart: string }) {
                 startOnLoad: false,
                 flowchart: { nodeSpacing: 28, rankSpacing: 36, padding: 10 },
                 theme: "base",
-                fontFamily: "var(--font-outfit), sans-serif",
+                fontFamily: "var(--font-inter), sans-serif",
                 themeVariables: {
                     darkMode: true,
                     background: "transparent",

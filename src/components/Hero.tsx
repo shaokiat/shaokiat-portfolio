@@ -1,102 +1,59 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, BrainCircuit } from "lucide-react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+const stats = [
+    { value: "~USD 2M", label: "realised annual savings" },
+    { value: "10 → 50", label: "workstations by FY2027" },
+    { value: "3 wk → 1 wk", label: "to onboard an ML use case" },
+    { value: "AI Bridges", label: "volunteer master trainer, closing the AI gap" },
+];
+
 export default function Hero() {
     return (
-        <section className="relative overflow-hidden py-20 md:py-28">
-            {/* Background Gradients */}
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl -z-10" />
+        <header id="top" className="mx-auto max-w-[1160px] px-6 sm:px-8 pt-10 md:pt-16 scroll-mt-24">
+            <div className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-12">
+                <div className="min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-2 text-[13px] text-accent border border-border-strong px-3 py-1 rounded-full">
+                        <span className="w-[7px] h-[7px] rounded-full bg-good" aria-hidden="true" />
+                        Open to forward deployed &amp; solutions engineering roles
+                    </span>
+                    <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.06] tracking-[-0.02em]">
+                        I deliver AI projects end to end,{" "}
+                        <span className="text-accent">and use AI to run the delivery.</span>
+                    </h1>
+                    <p className="mt-5 text-lg md:text-[19px] text-muted-foreground max-w-[640px]">
+                        AI engineer at Micron, Singapore. I lead projects from discovery to adoption and automate the work around them.
+                    </p>
+                </div>
 
-            <div className="container mx-auto px-6 z-10 max-w-5xl">
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="relative mx-auto md:mx-0 shrink-0 order-1 md:order-2"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-2xl opacity-50" />
-                        <Image
-                            src={`${basePath}/profile.jpg`}
-                            alt="Shao Kiat"
-                            width={288}
-                            height={288}
-                            className="relative w-48 h-48 md:w-72 md:h-72 rounded-full object-cover border-4 border-white/10 shadow-2xl"
-                            priority
-                        />
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-center md:text-left order-2 md:order-1"
-                    >
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm text-gray-200 backdrop-blur-sm">
-                                <BrainCircuit className="w-3.5 h-3.5 text-blue-400" />
-                                AI Engineer
-                            </span>
-                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-sm text-green-100 backdrop-blur-sm">
-                                <BadgeCheck className="w-3 h-3 text-green-400" />
-                                GCP Professional Cloud Architect
-                            </span>
-                        </div>
-
-                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
-                            I build AI people <br className="hidden md:block" />
-                            actually{" "}
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                                use.
-                            </span>
-                        </h1>
-
-                        <p className="text-lg md:text-xl text-gray-300 mb-5 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                            I&apos;m{" "}
-                            <span className="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                                Shao Kiat
-                            </span>
-                            , an AI engineer at Micron building production AI for
-                            semiconductor manufacturing.
-                        </p>
-
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 text-sm text-gray-300 mb-2">
-                            <span>🏂 Snowboarding</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🏍️ Motorcycling</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🎾 Tennis</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🤿 Diving</span>
-                            <span className="text-gray-500">·</span>
-                            <span>📱 Photography</span>
-                        </div>
-
-                        <p className="text-sm text-gray-300 mb-6 max-w-xl mx-auto md:mx-0">
-                            By day I build systems people can trust. By weekend I&apos;m on
-                            two wheels or underwater, actively testing how much I trust
-                            myself.
-                        </p>
-
-                        <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
-                            <Link
-                                href="/#work"
-                                className="px-8 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center gap-2 group"
-                            >
-                                See how I work
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </Link>
-                        </div>
-                    </motion.div>
+                <div className="relative shrink-0 self-start md:self-auto">
+                    <div
+                        className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 blur-3xl opacity-30"
+                        aria-hidden="true"
+                    />
+                    <Image
+                        src={`${basePath}/profile.jpg`}
+                        alt="Shao Kiat"
+                        width={220}
+                        height={220}
+                        priority
+                        className="relative w-[160px] h-[160px] md:w-[220px] md:h-[220px] rounded-full object-cover border-2 border-border-strong"
+                    />
                 </div>
             </div>
-        </section>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12 border-y border-border">
+                {stats.map((s, i) => (
+                    <div
+                        key={s.value}
+                        className={`py-5 ${i < 3 ? "pr-5" : ""} ${i > 0 ? "border-t sm:border-t-0 border-border" : ""}`}
+                    >
+                        <div className="text-[28px] font-extrabold leading-tight">{s.value}</div>
+                        <div className="text-sm text-muted-foreground">{s.label}</div>
+                    </div>
+                ))}
+            </div>
+        </header>
     );
 }

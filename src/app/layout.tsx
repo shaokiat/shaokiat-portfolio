@@ -1,13 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,7 +14,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const metadata: Metadata = {
   title: "Shao Kiat | AI Engineer",
   description:
-    "Shao Kiat is an AI engineer at Micron shipping production ML and LLM systems on GCP, from stakeholder discovery to deployed infrastructure. Exploring forward deployed and solutions engineering roles in AI.",
+    "Shao Kiat is an AI engineer at Micron in Singapore who delivers AI projects from discovery to adoption. Open to forward deployed and solutions engineering roles in AI.",
   keywords: [
     "Forward Deployed Engineer",
     "Solutions Engineer",
@@ -36,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Shao Kiat | AI Engineer",
     description:
-      "I build AI that makes it to production. Discovery to deployment: ML, LLMs and cloud infrastructure.",
+      "AI engineer at Micron in Singapore. I lead AI projects from discovery to adoption and automate the work around them.",
     url: "https://shaokiat.github.io/shaokiat-portfolio",
     siteName: "Shao Kiat Portfolio",
     locale: "en_US",
@@ -52,10 +47,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${outfit.variable} ${inter.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/20 flex flex-col min-h-screen`}
+        className={`${inter.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/20 flex flex-col min-h-screen`}
       >
         <Navbar />
-        <main className="flex-grow pt-16">{children}</main>
+        <main className="flex-grow pt-[72px]">{children}</main>
         <Footer />
       </body>
     </html>

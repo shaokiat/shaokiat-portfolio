@@ -1,20 +1,15 @@
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import Flagship from "@/components/Flagship";
 import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
+import Builds from "@/components/Builds";
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Contact />
-    </>
-  );
+    return (
+        <>
+            <Hero />
+            <Flagship />
+            <Experience />
+            <Builds />
+        </>
+    );
 }
-
-
-

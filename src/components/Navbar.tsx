@@ -1,37 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+
+const linkClass = "text-muted-foreground hover:text-foreground transition-colors";
 
 export default function Navbar() {
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 glass border-b-white/5">
-            <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-                <Link
-                    href="/"
-                    className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70 hover:to-white transition-all"
-                >
+        <nav className="fixed top-0 left-0 right-0 z-50 glass">
+            <div className="mx-auto max-w-[1160px] px-6 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+                <Link href="/#top" className="text-lg font-bold text-foreground">
                     Shao Kiat
                 </Link>
 
-                <div className="hidden md:flex items-center gap-8">
-                    <Link href="/#work" className="text-sm text-gray-300 hover:text-white transition-colors">How I Work</Link>
-                    <Link href="/#experience" className="text-sm text-gray-300 hover:text-white transition-colors">Experience</Link>
-                    <Link href="/#projects" className="text-sm text-gray-300 hover:text-white transition-colors">Projects</Link>
-                    <Link href="/#contact" className="text-sm text-gray-300 hover:text-white transition-colors">Contact</Link>
+                <div className="hidden md:flex items-center gap-7 text-sm">
+                    <Link href="/#delivery" className={linkClass}>Flagship</Link>
+                    <Link href="/#experience" className={linkClass}>Experience</Link>
+                    <Link href="/#builds" className={linkClass}>Builds</Link>
+                    <a
+                        href="https://shaokiat.github.io/shaokiat-blog/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                    >
+                        Blog
+                    </a>
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <a href="https://github.com/shaokiat" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-300 hover:text-white transition-colors">
-                        <Github className="w-5 h-5" />
-                    </a>
-                    <a href="https://www.linkedin.com/in/shaokiat/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-300 hover:text-white transition-colors">
-                        <Linkedin className="w-5 h-5" />
-                    </a>
-                    <a href="mailto:shaokiat@gmail.com" aria-label="Email" className="text-gray-300 hover:text-white transition-colors">
-                        <Mail className="w-5 h-5" />
-                    </a>
-                </div>
+                <a
+                    href="mailto:shaokiat@gmail.com"
+                    className="text-sm font-semibold text-background bg-foreground px-4 py-2 rounded-lg hover:bg-white transition-colors"
+                >
+                    Contact
+                </a>
             </div>
         </nav>
     );
