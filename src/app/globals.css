@@ -75,3 +75,20 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Lift + indigo glow for clickable cards */
+.card-hover {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.card-hover:hover,
+.card-hover:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(165, 180, 252, 0.45);
+  box-shadow: 0 12px 32px -12px rgba(99, 102, 241, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover,
+  .card-hover:focus-visible {
+    transform: none;
+  }
+}

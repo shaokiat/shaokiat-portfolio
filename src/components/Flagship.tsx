@@ -19,20 +19,21 @@ export default function Flagship() {
             </h2>
 
             <div className="mt-8 flex flex-col lg:flex-row gap-4 items-stretch">
-                <div className="lg:flex-1 bg-raised border border-border-hover rounded-2xl p-7 flex flex-col gap-2">
+                <Link
+                    href="/experience/predictive-maintenance"
+                    className="group card-hover lg:flex-1 bg-raised border border-border-hover rounded-2xl p-7 flex flex-col gap-2"
+                >
                     <div className="eyebrow text-xs">The project</div>
                     <div className="text-[22px] font-extrabold">Parts replaced by wear, not by date</div>
                     <div className="text-[15px] text-muted-foreground">Live on 10 workstations, scaling to 50.</div>
                     <div className="mt-2 text-[22px] font-extrabold">
                         ~USD 2M <span className="text-sm font-normal text-muted-foreground">saved a year</span>
                     </div>
-                    <Link
-                        href="/experience/predictive-maintenance"
-                        className="mt-auto pt-3 font-semibold text-[15px] text-accent hover:text-accent-hover transition-colors"
-                    >
-                        Read the case study →
-                    </Link>
-                </div>
+                    <span className="mt-auto pt-3 font-semibold text-[15px] text-accent group-hover:text-accent-hover transition-colors">
+                        Read the case study{" "}
+                        <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                </Link>
 
                 <div className="lg:flex-[2] grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {tiles.map((t) => {
@@ -47,7 +48,7 @@ export default function Flagship() {
                             <Link
                                 key={t.title}
                                 href={t.href}
-                                className={`${tileBase} hover:border-border-hover hover:bg-raised transition-colors`}
+                                className={`${tileBase} card-hover hover:bg-raised`}
                             >
                                 {inner}
                             </Link>

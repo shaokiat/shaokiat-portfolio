@@ -10,12 +10,14 @@ function Screenshot({ file, alt }: { file: string; alt: string }) {
     const exists = fs.existsSync(path.join(process.cwd(), "public", file));
     if (exists) {
         return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-                src={`${basePath}/${file}`}
-                alt={alt}
-                className="mb-2 w-full aspect-[16/7] object-cover object-top rounded-lg border border-border"
-            />
+            <div className="mb-2 w-full aspect-[16/7] overflow-hidden rounded-lg border border-border">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={`${basePath}/${file}`}
+                    alt={alt}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+            </div>
         );
     }
     return (
@@ -89,35 +91,46 @@ export default function Builds() {
             <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">I spot a problem, then I ship it.</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {features.map((f) => (
-                    <div key={f.name} className="bg-card border border-border rounded-xl px-[22px] py-5 flex flex-col gap-1.5">
-                        <Screenshot file={f.screenshot} alt={`${f.name} screenshot`} />
-                        <div className="flex justify-between items-baseline gap-2">
-                            <span className="text-[19px] font-bold">{f.name}</span>
-                            <span className={`text-xs font-semibold ${f.statusColor}`}>● {f.status}</span>
-                        </div>
-                        <div className="text-[15px] text-muted-foreground">{f.body}</div>
-                        <div className="text-[13px] text-muted-foreground">{f.stack}</div>
-                        {f.link && (
-                            <a href={f.link.href} {...ext} className={`text-sm font-semibold ${linkClass}`}>
-                                {f.link.label}
-                            </a>
-                        )}
-                    </div>
-                ))}
+                {features.map((f) => {
+                    const body = (
+                        <>
+                            <Screenshot file={f.screenshot} alt={`${f.name} screenshot`} />
+                            <div className="flex justify-between items-baseline gap-2">
+                                <span className="text-[19px] font-bold group-hover:text-accent-hover transition-colors">{f.name}</span>
+                                <span className={`text-xs font-semibold ${f.statusColor}`}>● {f.status}</span>
+                            </div>
+                            <div className="text-[15px] text-muted-foreground">{f.body}</div>
+                            <div className="text-[13px] text-muted-foreground">{f.stack}</div>
+                            {f.link && (
+                                <span className="mt-auto pt-1 text-sm font-semibold text-accent group-hover:text-accent-hover transition-colors">
+                                    {f.link.label.replace(" →", "")}{" "}
+                                    <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                                </span>
+                            )}
+                        </>
+                    );
+                    const cardClass = "group bg-card border border-border rounded-xl px-[22px] py-5 flex flex-col gap-1.5";
+                    return f.link ? (
+                        <a key={f.name} href={f.link.href} {...ext} className={`${cardClass} card-hover`}>
+                            {body}
+                        </a>
+                    ) : (
+                        <div key={f.name} className={cardClass}>{body}</div>
+                    );
+                })}
             </div>
 
             <div className="mt-6 border-t border-border">
                 {rows.map((r) => (
-                    <div key={r.name} className="flex flex-col md:flex-row gap-x-6 gap-y-1 py-3.5 border-b border-border md:items-baseline">
+                    <div key={r.name} className="group relative flex flex-col md:flex-row gap-x-6 gap-y-1 py-3.5 -mx-3 px-3 rounded-lg border-b border-border md:items-baseline transition-colors hover:bg-raised/60">
                         <div className="md:w-[140px] md:shrink-0 eyebrow text-xs">{r.tag}</div>
                         <div className="min-w-0 flex-1">
-                            <span className="font-bold">{r.name}</span>
+                            <a href={r.links[0].href} {...ext} className="font-bold group-hover:text-accent-hover transition-colors after:absolute after:inset-0 after:content-['']">{r.name}</a>
                             <span className="text-muted-foreground"> · {r.body}</span>
                         </div>
                         <div className="flex gap-4 text-sm font-semibold">
                             {r.links.map((l) => (
-                                <a key={l.href} href={l.href} {...ext} className={linkClass}>{l.label}</a>
+                                <a key={l.href} href={l.href} {...ext} className={`relative z-10 ${linkClass}`}>{l.label}</a>
                             ))}
                         </div>
                     </div>
