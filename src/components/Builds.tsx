@@ -38,7 +38,7 @@ const features = [
         statusColor: "text-good",
         body: "Logs spending from Singapore bank alerts. Rules first, an LLM for the rest.",
         stack: "Cloudflare Workers · Supabase · React",
-        link: { label: "Try the demo →", href: "https://app.spendlah.app/demo" },
+        link: { label: "Visit spendlah.app →", href: "https://spendlah.app" },
         screenshot: "projects/spendlah.png",
     },
     {
