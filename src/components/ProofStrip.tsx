@@ -26,7 +26,7 @@ const proofs: Proof[] = [
         eyebrow: "Impact",
         color: "var(--tile-green)",
         value: <CountUp from={0} to={2} decimals={1} prefix="~USD " suffix="M" />,
-        label: "realised annual savings from predictive maintenance",
+        label: "saved a year by predictive maintenance",
         visual: (
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-good border border-good/30 bg-good/10 px-2.5 py-1 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" aria-hidden="true" />
@@ -39,7 +39,7 @@ const proofs: Proof[] = [
         eyebrow: "LLM agent",
         color: "var(--tile-blue)",
         value: <CountUp from={7} to={2} prefix="1 wk → " suffix=" days" />,
-        label: "or less for engineers to diagnose a failed file on their own, with an agent I built",
+        label: "to diagnose a bad file, with my LLM agent",
         visual: (
             <div className="flex flex-wrap gap-1.5">
                 {["Gemini", "Google ADK", "3 tools"].map((c) => (
@@ -55,7 +55,7 @@ const proofs: Proof[] = [
         eyebrow: "Speed",
         color: "var(--tile-orange)",
         value: <CountUp from={3} to={1} prefix="3 wk → " suffix=" wk" duration={2} />,
-        label: "to onboard a new ML use case, with agent skills I built",
+        label: "to onboard an ML use case, with agent skills",
         visual: (
             <div className="grid grid-cols-[44px_1fr] items-center gap-x-2 gap-y-1.5 text-[11px] text-muted-foreground">
                 <span>Before</span>
@@ -70,7 +70,7 @@ const proofs: Proof[] = [
         eyebrow: "Cross-functional",
         color: "var(--tile-violet)",
         value: <CountUp from={0} to={6} suffix=" people" />,
-        label: "led across 4 countries and 3 functions on CV defect detection",
+        label: "led across 4 countries on a CV project",
         visual: (
             <div className="flex gap-1.5">
                 {["SG", "TW", "US", "JP"].map((c) => (
@@ -86,7 +86,6 @@ const proofs: Proof[] = [
 export default function ProofStrip() {
     return (
         <div className="mt-12">
-            <p className="eyebrow mb-4">What I have delivered at Micron</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {proofs.map((p) => (
                     <div

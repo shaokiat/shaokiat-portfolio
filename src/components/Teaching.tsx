@@ -1,4 +1,4 @@
-import { BookOpen, GraduationCap, Ship } from "lucide-react";
+import { BookOpen, GraduationCap } from "lucide-react";
 import Reveal from "./Reveal";
 
 const items = [
@@ -7,32 +7,24 @@ const items = [
         color: "var(--tile-green)",
         title: "AI Bridges",
         meta: "Volunteer master trainer",
-        body: "I teach practical AI to the general public, polytechnic and ITE students, and residents at community centres.",
+        body: "I teach practical AI at community centres and schools.",
     },
     {
         Icon: BookOpen,
         color: "var(--tile-blue)",
         title: "Technical blog",
         meta: "Writing",
-        body: "Study guides from my certs and projects: CKAD with self-checking labs, GCP, GenAI agents and MLOps.",
+        body: "Study guides on Kubernetes, GCP and GenAI agents.",
         link: { label: "Read", href: "https://shaokiat.github.io/shaokiat-blog/" },
-    },
-    {
-        Icon: Ship,
-        color: "var(--tile-orange)",
-        title: "Client demos at Angsana",
-        meta: "Software engineer, 2022 to 2023",
-        body: "I ran demos of our platform for clients on board their bunker ships.",
     },
 ];
 
 export default function Teaching() {
     return (
         <Reveal as="section" id="teaching" className="mx-auto max-w-[1160px] px-6 sm:px-8 pt-20 scroll-mt-20">
-            <p className="eyebrow mb-2">Teaching and writing</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold leading-[1.15]">I explain AI to people outside the field</h2>
+            <p className="eyebrow mb-5">Teaching and writing</p>
 
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {items.map(({ Icon, color, title, meta, body, link }) => {
                     const inner = (
                         <>

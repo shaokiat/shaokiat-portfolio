@@ -36,8 +36,8 @@ const features = [
         name: "Spendlah",
         status: "Live",
         statusColor: "text-good",
-        body: "Tracks spending from Singapore bank and PayLah! alerts. Rules first, an LLM for the rest.",
-        stack: "Cloudflare Workers · Supabase Postgres · React · LLM via OpenRouter",
+        body: "Logs spending from Singapore bank alerts. Rules first, an LLM for the rest.",
+        stack: "Cloudflare Workers · Supabase · React",
         link: { label: "Try the demo →", href: "https://app.spendlah.app/demo" },
         screenshot: "projects/spendlah.png",
     },
@@ -45,8 +45,8 @@ const features = [
         name: "FnB Pulse",
         status: "Building",
         statusColor: "text-warn",
-        body: "34,742 F&B openings from ACRA. Matcha shops: 9 in 2025, 32 so far in 2026.",
-        stack: "Python · ACRA data via data.gov.sg · hypothesis testing",
+        body: "F&B openings and closures in Singapore, from ACRA data.",
+        stack: "Python · data.gov.sg",
         screenshot: "projects/fnb-pulse.png",
     },
 ];
@@ -55,7 +55,7 @@ const rows = [
     {
         tag: "Builder event",
         name: "Eggonomics",
-        body: "Supabase Builder Day Singapore, Dec 2026. A Singapore meal planner built on real supermarket prices: one shop trip, no half-used packs. Built solo in 90 minutes.",
+        body: "Meal planner on real supermarket prices. Built solo in 90 minutes at Supabase Builder Day.",
         links: [
             { label: "Live app", href: "https://eggonomics-sage.vercel.app/" },
             { label: "Repo", href: "https://github.com/shaokiat/eggonomics" },
@@ -64,7 +64,7 @@ const rows = [
     {
         tag: "Builder event",
         name: "Tilt Tamer",
-        body: "AdaL Build Night, Oct 2026. A preflop poker trainer that drills open-or-fold calls and flags your leaks by position. Built in one evening.",
+        body: "Preflop poker trainer. Built in one evening at AdaL Build Night.",
         links: [
             { label: "Live app", href: "https://shaokiat.github.io/tilt-tamer/" },
             { label: "Repo", href: "https://github.com/shaokiat/tilt-tamer" },
@@ -73,7 +73,7 @@ const rows = [
     {
         tag: "Open source",
         name: "agentic-cookbook",
-        body: "Agent patterns on raw tool-use APIs, each with a runnable example.",
+        body: "Agent patterns on raw tool-use APIs, with runnable examples.",
         links: [{ label: "Code", href: "https://github.com/shaokiat/agentic-cookbook" }],
     },
 ];
@@ -83,8 +83,8 @@ export default function Builds() {
         <Reveal as="section" id="builds" className="relative mx-auto max-w-[1160px] px-6 sm:px-8 pt-20 scroll-mt-20">
             <div aria-hidden="true" className="pointer-events-none absolute -z-10 -left-24 top-24 w-[520px] h-[380px] rounded-full bg-gradient-to-br from-emerald-500/10 to-blue-600/10 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -z-10 -right-24 top-72 w-[480px] h-[360px] rounded-full bg-gradient-to-tl from-purple-600/15 to-indigo-500/5 blur-3xl" />
-            <p className="eyebrow mb-2">Built on my own time</p>
-            <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">I spot a problem, then I ship it.</h2>
+            <p className="eyebrow mb-2">Side projects</p>
+            <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">Built on my own time</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {features.map((f) => {

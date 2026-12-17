@@ -7,7 +7,7 @@ export default function Footer() {
             <div className="bg-card border border-border rounded-2xl p-8 sm:p-10 text-center">
                 <h2 className="text-3xl sm:text-4xl font-extrabold">Hiring for a forward deployed or solutions role?</h2>
                 <p className="mt-2 text-muted-foreground">
-                    I&apos;m based in Singapore and open to roles in AI. Email is the fastest way to reach me.
+                    Based in Singapore. Email is the fastest way to reach me.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 mt-5">
                     <a href="mailto:shaokiat@gmail.com" className="bg-foreground text-background font-semibold px-5 py-3 rounded-lg hover:bg-white transition-colors">

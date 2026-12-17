@@ -2,23 +2,23 @@ import Reveal from "./Reveal";
 
 const steps = [
     {
-        title: "Prove the problem first.",
-        body: "Before building any model, I used existing data to show a 20% utilisation gap between the most and least used tools.",
+        title: "Prove the problem",
+        body: "Show the gap with existing data before any model.",
         color: "var(--tile-blue)",
     },
     {
-        title: "Agree the error limit up front.",
-        body: "The engineers and I set a 5% tolerance before I tested on cycles the model had never seen.",
+        title: "Agree the error limit",
+        body: "Set the tolerance with engineers before testing.",
         color: "var(--tile-green)",
     },
     {
-        title: "Test on the line before rollout.",
-        body: "We ran one tool to its predicted life and inspected the wafers for about two months, with no impact on production.",
+        title: "Test on the line",
+        body: "Two months on one tool, with no production impact.",
         color: "var(--tile-orange)",
     },
     {
-        title: "Leave the risk call with the engineer.",
-        body: "The process engineer signs off before a part runs longer. In the validation agent, the pipeline makes the pass or fail call and the model doesn't.",
+        title: "Engineers decide",
+        body: "They sign off before any part runs longer.",
         color: "var(--tile-violet)",
     },
 ];
@@ -27,7 +27,7 @@ export default function HowIWork() {
     return (
         <Reveal as="section" id="how" className="mx-auto max-w-[1160px] px-6 sm:px-8 pt-20 scroll-mt-20">
             <p className="eyebrow mb-2">How I work</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold leading-[1.15]">How I get engineers to trust a new system</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold leading-[1.15]">How I earn engineers&apos; trust</h2>
 
             <ol className="relative mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
                 {/* gradient rail joining the steps on wide screens */}

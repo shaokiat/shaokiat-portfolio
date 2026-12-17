@@ -21,9 +21,8 @@ export default function Experience() {
                     <div className="min-w-0 flex-1">
                         <div className="font-bold">AI Engineer II · Micron Semiconductor Asia</div>
                         <div className="text-[15px] text-muted-foreground">
-                            I lead delivery on predictive maintenance. I also led the computer vision defect detection project: 6 people across 4 countries, with inference 2× faster on CPU.
+                            ML and LLM systems for fab engineers. Led a 6-person CV team across 4 countries.
                         </div>
-                        <div className="text-[13px] text-muted-foreground mt-1">PyTorch · YOLO · GKE · Google ADK · Gemini</div>
                     </div>
                 </div>
                 <div className={rowClass}>
@@ -31,9 +30,8 @@ export default function Experience() {
                     <div className="min-w-0 flex-1">
                         <div className="font-bold">Software Engineer · Angsana Technology</div>
                         <div className="text-[15px] text-muted-foreground">
-                            Full-stack developer on MPA Singapore&apos;s digitalisation platform, with CI/CD for tests and deployments.
+                            Full-stack on MPA Singapore&apos;s digitalisation platform. Ran client demos on their bunker ships.
                         </div>
-                        <div className="text-[13px] text-muted-foreground mt-1">TypeScript · GitHub Actions · CI/CD</div>
                     </div>
                 </div>
             </div>

@@ -17,7 +17,7 @@ export default function Hero() {
                         <span className="text-accent">and get them into production.</span>
                     </h1>
                     <p className="mt-5 text-lg md:text-[19px] text-muted-foreground max-w-[640px]">
-                        AI engineer at Micron in Singapore. My users are process engineers in the fab. I work with them from the first conversation until the system is part of how they run their tools.
+                        AI engineer at Micron in Singapore, building ML and LLM systems for fab engineers.
                     </p>
                 </div>
 
