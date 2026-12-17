@@ -1,13 +1,5 @@
-import Link from "next/link";
 import { Cloud, Sparkles } from "lucide-react";
 import Reveal from "./Reveal";
-
-const caseStudies = [
-    { label: "Predictive maintenance", slug: "predictive-maintenance" },
-    { label: "Agent onboarding skills", slug: "agent-ml-workflow" },
-    { label: "Data-validation agent", slug: "data-validation-agent" },
-    { label: "CV defect detection", slug: "cv-defect-detection" },
-];
 
 const stack = [
     { label: "LLM & agents", items: "Claude · Gemini · Google ADK · MCP · LangGraph · RAG · evals" },
@@ -18,7 +10,6 @@ const stack = [
 
 const rowClass = "flex flex-col sm:flex-row gap-x-8 gap-y-2 py-5 border-b border-border";
 const dateClass = "sm:w-[180px] sm:shrink-0 text-sm text-muted-foreground";
-const linkClass = "text-accent hover:text-accent-hover transition-colors";
 
 export default function Experience() {
     return (
@@ -33,15 +24,6 @@ export default function Experience() {
                             Delivery lead for predictive maintenance. Project lead for computer vision defect detection: 6 people across 4 countries, 2× faster with no GPU.
                         </div>
                         <div className="text-[13px] text-muted-foreground mt-1">PyTorch · YOLO · GKE · Google ADK · Gemini</div>
-                        <div className="text-[13px] text-muted-foreground mt-2">
-                            Case studies:{" "}
-                            {caseStudies.map((c, i) => (
-                                <span key={c.slug}>
-                                    {i > 0 && " · "}
-                                    <Link href={`/experience/${c.slug}`} className={linkClass}>{c.label}</Link>
-                                </span>
-                            ))}
-                        </div>
                     </div>
                 </div>
                 <div className={rowClass}>

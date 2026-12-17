@@ -11,7 +11,7 @@ type Tile = {
 };
 
 const tiles: Tile[] = [
-    { label: "TEAM", color: "var(--tile-blue)", title: "Agent skills", body: "Onboarding a new ML use case: 3 weeks → 1.", href: "/experience/agent-ml-workflow", side: "left" },
+    { label: "TEAM", color: "var(--tile-blue)", title: "Agent skills", body: "Onboarding a new ML use case: 3 weeks → 1.", side: "left" },
     { label: "ENGINEERS", color: "var(--tile-green)", title: "MCP servers", body: "Engineers use the project through their own agents.", side: "right" },
     { label: "SPONSORS", color: "var(--tile-orange)", title: "Project updates", body: "Project management and sponsor updates, automated.", side: "left" },
     { label: "FINANCE", color: "var(--tile-violet)", title: "Gains tracking", body: "Tracks the ~USD 2M in realised savings.", side: "right" },
@@ -70,9 +70,8 @@ export default function Flagship() {
 
             {/* Hub and spoke: project in the middle, the four automations around it */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1.15fr_1fr] gap-4 lg:gap-x-12 lg:gap-y-4 items-stretch">
-                <Link
-                    href="/experience/predictive-maintenance"
-                    className="group card-hover sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-raised border border-border-hover rounded-2xl p-7 flex flex-col gap-2 shadow-[0_0_40px_-12px_rgba(129,140,248,0.35)]"
+                <div
+                    className="sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-raised border border-border-hover rounded-2xl p-7 flex flex-col gap-2 shadow-[0_0_40px_-12px_rgba(129,140,248,0.35)]"
                 >
                     <div className="eyebrow text-xs">The project</div>
                     <div className="text-[22px] font-extrabold">Parts replaced by wear, not by date</div>
@@ -80,11 +79,7 @@ export default function Flagship() {
                     <div className="mt-2 text-[22px] font-extrabold">
                         ~USD 2M <span className="text-sm font-normal text-muted-foreground">saved a year</span>
                     </div>
-                    <span className="mt-auto pt-3 font-semibold text-[15px] text-accent group-hover:text-accent-hover transition-colors">
-                        Read the case study{" "}
-                        <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                    </span>
-                </Link>
+                </div>
 
                 <div className="h-full lg:col-start-1 lg:row-start-1"><TileCard tile={team} /></div>
                 <div className="h-full lg:col-start-3 lg:row-start-1"><TileCard tile={engineers} /></div>
