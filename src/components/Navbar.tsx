@@ -10,7 +10,7 @@ export default function Navbar() {
                     Shao Kiat
                 </Link>
 
-                <div className="hidden md:flex items-center gap-7 text-sm">
+                <div className="flex items-center gap-5 sm:gap-7 text-sm">
                     <Link href="/#work" className={linkClass}>Work</Link>
                     <Link href="/#builds" className={linkClass}>Builds</Link>
                     <a
@@ -25,7 +25,7 @@ export default function Navbar() {
 
                 <a
                     href="mailto:shaokiat@gmail.com"
-                    className="text-sm font-semibold text-background bg-foreground px-4 py-2 rounded-lg hover:bg-white transition-colors"
+                    className="hidden sm:inline-block text-sm font-semibold text-background bg-foreground px-4 py-2 rounded-lg hover:bg-white transition-colors"
                 >
                     Contact
                 </a>
