@@ -1,102 +1,91 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, BrainCircuit } from "lucide-react";
+import Link from "next/link";
+import { Github, Linkedin } from "lucide-react";
+import CountUp from "./CountUp";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+const stats = [
+    { key: "savings", value: <CountUp from={0} to={2} decimals={1} prefix="~USD " suffix="M" />, label: "saved a year by predictive maintenance" },
+    { key: "diagnose", value: <CountUp from={7} to={2} prefix="1 wk → " suffix=" days" />, label: "to diagnose a bad file, with my LLM agent" },
+    { key: "onboard", value: <CountUp from={3} to={1} prefix="3 wk → " suffix=" wk" duration={2} />, label: "to onboard an ML use case, with agent skills" },
+];
 
 export default function Hero() {
     return (
-        <section className="relative overflow-hidden py-20 md:py-28">
-            {/* Background Gradients */}
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl -z-10" />
+        <header id="top" className="relative mx-auto max-w-[1160px] px-6 sm:px-8 pt-12 md:pt-20 scroll-mt-24">
+            <div className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-16">
+                <div className="min-w-0 flex-1">
+                    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground border border-border-strong bg-card/60 px-3 py-1 rounded-full">
+                        <span className="w-[7px] h-[7px] rounded-full bg-good animate-pulse" aria-hidden="true" />
+                        <span className="font-semibold text-foreground">Shao Kiat</span>
+                        <span aria-hidden="true">·</span>
+                        <span>AI engineer in Singapore</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-accent">Open to FDE and solutions roles</span>
+                    </span>
 
-            <div className="container mx-auto px-6 z-10 max-w-5xl">
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="relative mx-auto md:mx-0 shrink-0 order-1 md:order-2"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-2xl opacity-50" />
-                        <Image
-                            src={`${basePath}/profile.jpg`}
-                            alt="Shao Kiat"
-                            width={288}
-                            height={288}
-                            className="relative w-48 h-48 md:w-72 md:h-72 rounded-full object-cover border-4 border-white/10 shadow-2xl"
-                            priority
-                        />
-                    </motion.div>
+                    <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-extrabold leading-[1.02] tracking-[-0.03em]">
+                        I get AI into production{" "}
+                        <span className="whitespace-nowrap bg-gradient-to-r from-blue-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+                            at Micron.
+                        </span>
+                    </h1>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-center md:text-left order-2 md:order-1"
-                    >
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sm text-gray-200 backdrop-blur-sm">
-                                <BrainCircuit className="w-3.5 h-3.5 text-blue-400" />
-                                AI Engineer
-                            </span>
-                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-sm text-green-100 backdrop-blur-sm">
-                                <BadgeCheck className="w-3 h-3 text-green-400" />
-                                GCP Professional Cloud Architect
-                            </span>
+                    <p className="mt-5 text-lg md:text-xl text-muted-foreground max-w-[640px]">
+                        I build ML and LLM systems with the fab engineers who use them.
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <a
+                            href="mailto:shaokiat@gmail.com"
+                            className="bg-foreground text-background font-semibold px-5 py-3 rounded-lg hover:bg-white transition-colors"
+                        >
+                            Email me
+                        </a>
+                        <Link
+                            href="/#work"
+                            className="group border border-border-strong text-foreground font-semibold px-5 py-3 rounded-lg hover:bg-raised hover:border-border-hover transition-colors"
+                        >
+                            See my work{" "}
+                            <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-y-0.5">↓</span>
+                        </Link>
+                        <div className="flex items-center gap-1 ml-1">
+                            <a href="https://www.linkedin.com/in/shaokiat/" {...ext} aria-label="LinkedIn" className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-raised transition-colors">
+                                <Linkedin className="w-5 h-5" aria-hidden="true" />
+                            </a>
+                            <a href="https://github.com/shaokiat" {...ext} aria-label="GitHub" className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-raised transition-colors">
+                                <Github className="w-5 h-5" aria-hidden="true" />
+                            </a>
                         </div>
+                    </div>
+                </div>
 
-                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
-                            I build AI people <br className="hidden md:block" />
-                            actually{" "}
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                                use.
-                            </span>
-                        </h1>
-
-                        <p className="text-lg md:text-xl text-gray-300 mb-5 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                            I&apos;m{" "}
-                            <span className="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-                                Shao Kiat
-                            </span>
-                            , an AI engineer at Micron building production AI for
-                            semiconductor manufacturing.
-                        </p>
-
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 text-sm text-gray-300 mb-2">
-                            <span>🏂 Snowboarding</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🏍️ Motorcycling</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🎾 Tennis</span>
-                            <span className="text-gray-500">·</span>
-                            <span>🤿 Diving</span>
-                            <span className="text-gray-500">·</span>
-                            <span>📱 Photography</span>
-                        </div>
-
-                        <p className="text-sm text-gray-300 mb-6 max-w-xl mx-auto md:mx-0">
-                            By day I build systems people can trust. By weekend I&apos;m on
-                            two wheels or underwater, actively testing how much I trust
-                            myself.
-                        </p>
-
-                        <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
-                            <Link
-                                href="/#work"
-                                className="px-8 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center gap-2 group"
-                            >
-                                See how I work
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </Link>
-                        </div>
-                    </motion.div>
+                <div className="relative shrink-0 self-start md:self-auto">
+                    <div
+                        className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 blur-3xl opacity-30"
+                        aria-hidden="true"
+                    />
+                    <Image
+                        src={`${basePath}/profile.jpg`}
+                        alt="Shao Kiat"
+                        width={200}
+                        height={200}
+                        priority
+                        className="relative w-[140px] h-[140px] md:w-[200px] md:h-[200px] rounded-full object-cover border-2 border-border-strong"
+                    />
                 </div>
             </div>
-        </section>
+
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+                {stats.map((s) => (
+                    <div key={s.key} className="py-5 sm:px-6 sm:first:pl-0">
+                        <div className="text-[28px] md:text-[32px] font-extrabold leading-tight tracking-[-0.01em]">{s.value}</div>
+                        <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+                    </div>
+                ))}
+            </div>
+        </header>
     );
 }
