@@ -14,7 +14,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const metadata: Metadata = {
   title: "Shao Kiat | AI Engineer",
   description:
-    "Shao Kiat is an AI engineer at Micron in Singapore who delivers AI projects from discovery to adoption. Open to forward deployed and solutions engineering roles in AI.",
+    "AI engineer at Micron in Singapore. I build ML and LLM systems with the engineers who use them, and get them into production. Open to forward deployed and solutions engineering roles in AI.",
   keywords: [
     "Forward Deployed Engineer",
     "Solutions Engineer",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Shao Kiat | AI Engineer",
     description:
-      "AI engineer at Micron in Singapore. I lead AI projects from discovery to adoption and automate the work around them.",
+      "I build AI systems with the engineers who use them, and get them into production.",
     url: "https://shaokiat.github.io/shaokiat-portfolio",
     siteName: "Shao Kiat Portfolio",
     locale: "en_US",

@@ -21,18 +21,9 @@ export default function Experience() {
                     <div className="min-w-0 flex-1">
                         <div className="font-bold">AI Engineer II · Micron Semiconductor Asia</div>
                         <div className="text-[15px] text-muted-foreground">
-                            Delivery lead for predictive maintenance. Project lead for computer vision defect detection: 6 people across 4 countries, 2× faster with no GPU.
+                            I lead delivery on predictive maintenance. I also led the computer vision defect detection project: 6 people across 4 countries, with inference 2× faster on CPU.
                         </div>
                         <div className="text-[13px] text-muted-foreground mt-1">PyTorch · YOLO · GKE · Google ADK · Gemini</div>
-                    </div>
-                </div>
-                <div className={rowClass}>
-                    <div className={dateClass}>Ongoing</div>
-                    <div className="min-w-0 flex-1">
-                        <div className="font-bold">Volunteer master trainer · AI Bridges</div>
-                        <div className="text-[15px] text-muted-foreground">
-                            Bridging the AI knowledge gap: I teach practical AI to the general public, polytechnic and ITE students, and residents at community centres.
-                        </div>
                     </div>
                 </div>
                 <div className={rowClass}>
@@ -40,7 +31,7 @@ export default function Experience() {
                     <div className="min-w-0 flex-1">
                         <div className="font-bold">Software Engineer · Angsana Technology</div>
                         <div className="text-[15px] text-muted-foreground">
-                            Full-stack on MPA Singapore&apos;s digitalisation platform. Ran client demos on their bunker ships.
+                            Full-stack developer on MPA Singapore&apos;s digitalisation platform, with CI/CD for tests and deployments.
                         </div>
                         <div className="text-[13px] text-muted-foreground mt-1">TypeScript · GitHub Actions · CI/CD</div>
                     </div>

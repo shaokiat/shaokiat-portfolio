@@ -1,15 +1,19 @@
 import Hero from "@/components/Hero";
-import Flagship from "@/components/Flagship";
-import Experience from "@/components/Experience";
+import SelectedWork from "@/components/SelectedWork";
+import HowIWork from "@/components/HowIWork";
 import Builds from "@/components/Builds";
+import Teaching from "@/components/Teaching";
+import Experience from "@/components/Experience";
 
 export default function Home() {
     return (
         <>
             <Hero />
-            <Flagship />
-            <Experience />
+            <SelectedWork />
+            <HowIWork />
             <Builds />
+            <Teaching />
+            <Experience />
         </>
     );
 }

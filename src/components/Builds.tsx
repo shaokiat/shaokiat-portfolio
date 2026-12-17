@@ -76,12 +76,6 @@ const rows = [
         body: "Agent patterns on raw tool-use APIs, each with a runnable example.",
         links: [{ label: "Code", href: "https://github.com/shaokiat/agentic-cookbook" }],
     },
-    {
-        tag: "Writing",
-        name: "Technical blog",
-        body: "Study guides from my certs and projects: CKAD with self-checking labs, GCP, GenAI agents, MLOps.",
-        links: [{ label: "Read", href: "https://shaokiat.github.io/shaokiat-blog/" }],
-    },
 ];
 
 export default function Builds() {

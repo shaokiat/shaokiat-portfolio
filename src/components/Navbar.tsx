@@ -11,8 +11,8 @@ export default function Navbar() {
                 </Link>
 
                 <div className="hidden md:flex items-center gap-7 text-sm">
-                    <Link href="/#delivery" className={linkClass}>Flagship</Link>
-                    <Link href="/#experience" className={linkClass}>Experience</Link>
+                    <Link href="/#work" className={linkClass}>Work</Link>
+                    <Link href="/#how" className={linkClass}>How I work</Link>
                     <Link href="/#builds" className={linkClass}>Builds</Link>
                     <a
                         href="https://shaokiat.github.io/shaokiat-blog/"

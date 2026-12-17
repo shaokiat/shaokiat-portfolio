@@ -35,18 +35,18 @@ const proofs: Proof[] = [
         ),
     },
     {
-        key: "adoption",
-        eyebrow: "Adoption",
+        key: "self-serve",
+        eyebrow: "LLM agent",
         color: "var(--tile-blue)",
-        value: <CountUp from={10} to={50} prefix="10 → " />,
-        label: "workstations acting on the predictions, 50 by FY2027",
+        value: <CountUp from={7} to={2} prefix="1 wk → " suffix=" days" />,
+        label: "or less for engineers to diagnose a failed file on their own, with an agent I built",
         visual: (
-            <div>
-                <Bar pct={20} color="var(--tile-blue)" />
-                <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
-                    <span>10 live</span>
-                    <span>50 by FY2027</span>
-                </div>
+            <div className="flex flex-wrap gap-1.5">
+                {["Gemini", "Google ADK", "3 tools"].map((c) => (
+                    <span key={c} className="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-tile-blue/30 bg-tile-blue/10 text-tile-blue">
+                        {c}
+                    </span>
+                ))}
             </div>
         ),
     },

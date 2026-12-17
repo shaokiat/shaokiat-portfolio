@@ -13,11 +13,11 @@ export default function Hero() {
                         Open to forward deployed &amp; solutions engineering roles
                     </span>
                     <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.06] tracking-[-0.02em]">
-                        I deliver AI projects end to end,{" "}
-                        <span className="text-accent">and use AI to run the delivery.</span>
+                        I build AI systems with the engineers who use them,{" "}
+                        <span className="text-accent">and get them into production.</span>
                     </h1>
                     <p className="mt-5 text-lg md:text-[19px] text-muted-foreground max-w-[640px]">
-                        AI engineer at Micron, Singapore. I lead projects from discovery to adoption and automate the work around them.
+                        AI engineer at Micron in Singapore. My users are process engineers in the fab. I work with them from the first conversation until the system is part of how they run their tools.
                     </p>
                 </div>
 

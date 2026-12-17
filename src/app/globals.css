@@ -94,24 +94,6 @@ body {
   }
 }
 
-/* Flagship connectors: a dot travels from each tile to the hub card */
-@keyframes pulse-ltr {
-  0% { left: 0; opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { left: calc(100% - 6px); opacity: 0; }
-}
-@keyframes pulse-rtl {
-  0% { right: 0; opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { right: calc(100% - 6px); opacity: 0; }
-}
-.pulse-ltr { animation: pulse-ltr 2.4s ease-in-out infinite; }
-.pulse-rtl { animation: pulse-rtl 2.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .connector-pulse { display: none; }
-}
 
 /* Bars in the proof strip fill in on load */
 @keyframes grow-x {

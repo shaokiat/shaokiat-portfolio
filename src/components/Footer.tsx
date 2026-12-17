@@ -5,9 +5,9 @@ export default function Footer() {
     return (
         <footer className="mx-auto w-full max-w-[1160px] px-6 sm:px-8 pt-20 pb-12">
             <div className="bg-card border border-border rounded-2xl p-8 sm:p-10 text-center">
-                <h2 className="text-3xl sm:text-4xl font-extrabold">Let&apos;s get your AI adopted.</h2>
+                <h2 className="text-3xl sm:text-4xl font-extrabold">Hiring for a forward deployed or solutions role?</h2>
                 <p className="mt-2 text-muted-foreground">
-                    Open to forward deployed and solutions engineering roles in AI. Based in Singapore.
+                    I&apos;m based in Singapore and open to roles in AI. Email is the fastest way to reach me.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 mt-5">
                     <a href="mailto:shaokiat@gmail.com" className="bg-foreground text-background font-semibold px-5 py-3 rounded-lg hover:bg-white transition-colors">
