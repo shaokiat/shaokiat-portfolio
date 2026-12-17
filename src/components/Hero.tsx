@@ -1,12 +1,13 @@
 import Image from "next/image";
+import CountUp from "./CountUp";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const stats = [
-    { value: "~USD 2M", label: "realised annual savings" },
-    { value: "10 → 50", label: "workstations by FY2027" },
-    { value: "3 wk → 1 wk", label: "to onboard an ML use case" },
-    { value: "AI Bridges", label: "volunteer master trainer, closing the AI gap" },
+const stats: { key: string; value: React.ReactNode; label: string }[] = [
+    { key: "savings", value: <CountUp from={0} to={2} decimals={1} prefix="~USD " suffix="M" />, label: "realised annual savings" },
+    { key: "workstations", value: <CountUp from={10} to={50} prefix="10 → " />, label: "workstations by FY2027" },
+    { key: "onboarding", value: <CountUp from={3} to={1} prefix="3 wk → " suffix=" wk" />, label: "to onboard an ML use case" },
+    { key: "ai-bridges", value: "AI Bridges", label: "volunteer master trainer, closing the AI gap" },
 ];
 
 export default function Hero() {
@@ -46,7 +47,7 @@ export default function Hero() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12 border-y border-border">
                 {stats.map((s, i) => (
                     <div
-                        key={s.value}
+                        key={s.key}
                         className={`py-5 ${i < 3 ? "pr-5" : ""} ${i > 0 ? "border-t sm:border-t-0 border-border" : ""}`}
                     >
                         <div className="text-[28px] font-extrabold leading-tight">{s.value}</div>
