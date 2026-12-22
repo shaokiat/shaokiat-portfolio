@@ -131,9 +131,9 @@ export default function Builds() {
                             )}
                         </>
                     );
-                    const cardClass = "group bg-card border border-border rounded-xl px-[22px] py-5 flex flex-col gap-1.5";
+                    const cardClass = "bg-card border border-border rounded-xl px-[22px] py-5 flex flex-col gap-1.5";
                     return f.link ? (
-                        <a key={f.name} href={f.link.href} {...ext} className={`${cardClass} card-hover`}>
+                        <a key={f.name} href={f.link.href} {...ext} className={`group ${cardClass} card-hover`}>
                             {body}
                         </a>
                     ) : (
@@ -154,7 +154,7 @@ export default function Builds() {
                             )}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <div className="eyebrow text-xs">{r.tag}</div>
+                            <div className="eyebrow">{r.tag}</div>
                             <a href={r.links[0].href} {...ext} className="font-bold group-hover:text-accent-hover transition-colors after:absolute after:inset-0 after:content-['']">{r.name}</a>
                             <span className="text-muted-foreground"> · {r.body}</span>
                         </div>

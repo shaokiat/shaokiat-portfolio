@@ -52,7 +52,7 @@ export default function Teaching() {
                             width={1000}
                             height={625}
                             loading="lazy"
-                            className="relative w-full sm:w-[28%] h-auto rounded-lg border-2 border-foreground/80 shadow-[-8px_0_20px_rgba(0,0,0,0.45)] sm:not-first:-ml-[4%] transition-transform duration-500 ease-out hover:z-10 motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-105"
+                            className="relative w-full sm:w-[28%] h-auto rounded-lg border-2 border-foreground/80 shadow-[-8px_0_20px_rgba(0,0,0,0.45)] sm:not-first:-ml-[4%] [transition:translate_500ms_ease-out,scale_500ms_ease-out,z-index_0s_500ms] hover:[transition:translate_500ms_ease-out,scale_500ms_ease-out,z-index_0s] hover:z-10 motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-105"
                         />
                     ))}
                 </div>

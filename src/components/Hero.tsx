@@ -11,14 +11,7 @@ export default function Hero() {
         <header id="top" className="relative mx-auto max-w-[1160px] px-6 sm:px-8 pt-12 md:pt-20 scroll-mt-24">
             <div className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-16">
                 <div className="min-w-0 flex-1">
-                    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground border border-border-strong bg-card/60 px-3 py-1 rounded-2xl sm:rounded-full">
-                        <span className="w-[7px] h-[7px] rounded-full bg-good animate-pulse" aria-hidden="true" />
-                        <span>AI engineer in Singapore</span>
-                        <span aria-hidden="true" className="hidden sm:inline">·</span>
-                        <span className="text-accent">Open to FDE and solutions roles</span>
-                    </span>
-
-                    <p className="mt-6 text-xl md:text-2xl font-semibold">
+                    <p className="text-xl md:text-2xl font-semibold">
                         Hi, I&apos;m Shao Kiat <span aria-hidden="true">👋</span>
                     </p>
 
@@ -60,7 +53,7 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className="group relative shrink-0 self-start md:self-auto" tabIndex={0}>
+                <div className="group relative shrink-0 self-start md:self-auto">
                     <div
                         className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 blur-3xl opacity-30"
                         aria-hidden="true"
@@ -71,11 +64,11 @@ export default function Hero() {
                         width={320}
                         height={320}
                         priority
-                        className="relative w-[120px] h-[120px] md:w-[260px] md:h-[260px] lg:w-[320px] lg:h-[320px] rounded-full object-cover border-2 border-border-strong transition-transform duration-300 motion-safe:group-hover:rotate-6 motion-safe:group-focus:rotate-6"
+                        className="relative w-[120px] h-[120px] md:w-[260px] md:h-[260px] lg:w-[320px] lg:h-[320px] rounded-full object-cover border-2 border-border-strong transition-transform duration-300 motion-safe:group-hover:rotate-6"
                     />
                     <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -top-3 -right-4 whitespace-nowrap rounded-2xl rounded-bl-none bg-foreground text-background text-sm font-semibold px-3 py-1.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100"
+                        className="pointer-events-none absolute -top-3 -right-4 whitespace-nowrap rounded-2xl rounded-bl-none bg-foreground text-background text-sm font-semibold px-3 py-1.5 opacity-0 transition-opacity group-hover:opacity-100"
                     >
                         Hello there!
                     </span>
