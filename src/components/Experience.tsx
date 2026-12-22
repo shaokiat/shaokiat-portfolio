@@ -5,7 +5,7 @@ const stack = [
     { label: "LLM & agents", items: "Claude · Gemini · Google ADK · MCP · LangGraph · RAG · evals" },
     { label: "ML", items: "scikit-learn · PyTorch · YOLO · vLLM" },
     { label: "Cloud & data", items: "GCP (BigQuery, Cloud Run, GKE) · Postgres · Cloudflare" },
-    { label: "Languages", items: "Python · TypeScript · SQL · React" },
+    { label: "Languages & web", items: "Python · TypeScript · SQL · React · Angular · FastAPI" },
 ];
 
 const micronSkills = ["Stakeholder management", "Team leadership", "ML in production", "Agentic workflows", "MCP"];
