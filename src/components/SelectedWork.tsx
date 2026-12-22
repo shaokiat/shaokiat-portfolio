@@ -7,6 +7,8 @@ const points = [
     { title: "Agent workflows & MCP", color: "var(--tile-green)", body: "Agent skills cut onboarding from 3 weeks to 1. MCP servers in progress." },
 ];
 
+const flagshipStack = ["Python", "scikit-learn", "BigQuery", "Cloud Run", "Angular", "MCP", "Agent skills"];
+
 const projects = [
     {
         name: "Qualification time reduction",
@@ -15,18 +17,33 @@ const projects = [
         color: "var(--tile-orange)",
         summary: "Modelled how manufacturing engineers qualify tools.",
         highlight: "My UI simulates a qual so they can decide whether to skip it.",
+        stack: ["Angular", "FastAPI"],
     },
     {
         name: "Second brain for coding agents",
         kind: "Developer tooling · Context engineering",
         status: "Shared",
         color: "var(--tile-blue)",
-        summary: "Obsidian and OpenCode keep minutes, tasks and project notes as agent context.",
+        summary: "Obsidian with OpenCode and Claude Code keeps minutes, tasks and project notes as agent context.",
         highlight: "Used it to map retrieval for a root-cause analysis agent.",
+        stack: ["Claude Code", "OpenCode", "Obsidian", "Markdown"],
     },
 ];
 
 const kindClass = "text-xs font-bold tracking-[0.08em] uppercase";
+
+function Stack({ items }: { items: string[] }) {
+    if (items.length === 0) return null;
+    return (
+        <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5">
+            {items.map((item) => (
+                <li key={item} className="rounded-md border border-border bg-raised/60 px-2 py-0.5 font-mono text-xs text-foreground/85">
+                    {item}
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 export default function SelectedWork() {
     return (
@@ -77,6 +94,10 @@ export default function SelectedWork() {
                         ))}
                     </ul>
 
+                    <div className="mt-4 border-t border-border pt-3">
+                        <Stack items={flagshipStack} />
+                    </div>
+
                     <p className="mt-3 text-[11px] text-muted-foreground">
                         *Estimated at about USD 200M in added wafer output, at 80% coverage. A projection, not yet realised.
                     </p>
@@ -85,7 +106,7 @@ export default function SelectedWork() {
 
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {projects.map((p) => (
-                    <article key={p.name} className="rounded-2xl border border-border border-t-2 bg-card/70 backdrop-blur-sm px-5 py-4" style={{ borderTopColor: p.color }}>
+                    <article key={p.name} className="rounded-2xl border border-border border-t-2 bg-card/70 backdrop-blur-sm px-5 py-4 flex flex-col" style={{ borderTopColor: p.color }}>
                         <div className={kindClass} style={{ color: p.color }}>{p.kind}</div>
                         <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
                             <h3 className="text-lg font-extrabold leading-tight">{p.name}</h3>
@@ -94,6 +115,9 @@ export default function SelectedWork() {
                         <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
                             {p.summary} <strong className="text-foreground">{p.highlight}</strong>
                         </p>
+                        <div className="mt-auto pt-3">
+                            <Stack items={p.stack} />
+                        </div>
                     </article>
                 ))}
             </div>

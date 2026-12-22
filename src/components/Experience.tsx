@@ -8,6 +8,8 @@ const stack = [
     { label: "Languages", items: "Python · TypeScript · SQL · React" },
 ];
 
+const micronSkills = ["Stakeholder management", "Team leadership", "ML in production", "Agentic workflows", "MCP"];
+
 const rowClass = "flex flex-col sm:flex-row gap-x-8 gap-y-2 py-5 border-b border-border";
 const dateClass = "sm:w-[180px] sm:shrink-0 text-[15px] font-semibold text-accent";
 
@@ -22,8 +24,15 @@ export default function Experience() {
                     <div className="min-w-0 flex-1">
                         <div className="text-lg font-bold">AI Engineer II · Micron Semiconductor Asia</div>
                         <div className="mt-1 text-base text-foreground/85">
-                            ML and LLM systems for fab engineers. Led a 6-person CV team across 4 countries.
+                            I work with fab engineers to take ML and LLM systems from problem to production, and lead data scientists and AI engineers across 3 countries.
                         </div>
+                        <ul aria-label="Skills" className="mt-3 flex flex-wrap gap-1.5">
+                            {micronSkills.map((skill) => (
+                                <li key={skill} className="rounded-full border border-border bg-raised/60 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                                    {skill}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
                 <div className={rowClass}>
