@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ImageIcon } from "lucide-react";
+import { Github, ImageIcon } from "lucide-react";
 import Reveal from "./Reveal";
+import { pan } from "@/lib/utils";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -15,7 +16,7 @@ function Screenshot({ file, alt }: { file: string; alt: string }) {
                 <img
                     src={`${basePath}/${file}`}
                     alt={alt}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    className={pan}
                 />
             </div>
         );
@@ -24,6 +25,24 @@ function Screenshot({ file, alt }: { file: string; alt: string }) {
         <div className="mb-2 w-full aspect-[16/7] rounded-lg border border-dashed border-border-hover bg-raised flex flex-col items-center justify-center gap-2 text-[13px] text-muted-foreground">
             <ImageIcon className="w-5 h-5" aria-hidden="true" />
             Screenshot coming soon
+        </div>
+    );
+}
+
+// Default art for a project with no web page: a GitHub mark for public code, otherwise a work-in-progress sign.
+function Cover({ code }: { code?: boolean }) {
+    return (
+        <div className="w-full h-full bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-purple-500/25">
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2 transition-transform duration-500 motion-safe:group-hover:scale-105">
+                {code ? (
+                    <Github className="w-8 h-8 text-foreground" aria-hidden="true" />
+                ) : (
+                    <>
+                        <span aria-hidden="true" className="text-3xl">🚧</span>
+                        <span className="text-sm font-semibold">Work in progress</span>
+                    </>
+                )}
+            </div>
         </div>
     );
 }
@@ -39,15 +58,14 @@ const features = [
         body: "Logs spending from Singapore bank alerts. Rules first, an LLM for the rest.",
         stack: "Cloudflare Workers · Supabase · React",
         link: { label: "Visit spendlah.app →", href: "https://spendlah.app" },
-        screenshot: "projects/spendlah.png",
+        screenshot: "projects/spendlah-scroll.jpg",
     },
     {
-        name: "FnB Pulse",
+        name: "Retake",
         status: "Building",
         statusColor: "text-warn",
-        body: "F&B openings and closures in Singapore, from ACRA data.",
-        stack: "Python · data.gov.sg",
-        screenshot: "projects/fnb-pulse.png",
+        body: "Speech practice. Record a take, get it transcribed on your laptop, read the coaching, then go again.",
+        stack: "Python · FastAPI · React · Whisper",
     },
 ];
 
@@ -55,6 +73,7 @@ const rows = [
     {
         tag: "Builder event",
         name: "Eggonomics",
+        screenshot: "projects/eggonomics-scroll.jpg",
         body: "Meal planner on real supermarket prices. Built solo in 90 minutes at Supabase Builder Day.",
         links: [
             { label: "Live app", href: "https://eggonomics-sage.vercel.app/" },
@@ -64,6 +83,7 @@ const rows = [
     {
         tag: "Builder event",
         name: "Tilt Tamer",
+        screenshot: "projects/tilt-tamer-scroll.jpg",
         body: "Preflop poker trainer. Built in one evening at AdaL Build Night.",
         links: [
             { label: "Live app", href: "https://shaokiat.github.io/tilt-tamer/" },
@@ -84,16 +104,22 @@ export default function Builds() {
             <div aria-hidden="true" className="pointer-events-none absolute -z-10 -left-24 top-24 w-[520px] h-[380px] rounded-full bg-gradient-to-br from-emerald-500/10 to-blue-600/10 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -z-10 -right-24 top-72 w-[480px] h-[360px] rounded-full bg-gradient-to-tl from-purple-600/15 to-indigo-500/5 blur-3xl" />
             <p className="eyebrow mb-2">Side projects</p>
-            <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">Built on my own time</h2>
+            <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">Things I built for fun</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {features.map((f) => {
                     const body = (
                         <>
-                            <Screenshot file={f.screenshot} alt={`${f.name} screenshot`} />
+                            {f.screenshot ? (
+                                <Screenshot file={f.screenshot} alt={`${f.name} screenshot`} />
+                            ) : (
+                                <div className="mb-2 w-full aspect-[16/7] overflow-hidden rounded-lg border border-border">
+                                    <Cover />
+                                </div>
+                            )}
                             <div className="flex justify-between items-baseline gap-2">
                                 <span className="text-[19px] font-bold group-hover:text-accent-hover transition-colors">{f.name}</span>
-                                <span className={`text-xs font-semibold ${f.statusColor}`}>● {f.status}</span>
+                                <span className={`text-[13px] font-semibold ${f.statusColor}`}>● {f.status}</span>
                             </div>
                             <div className="text-[15px] text-muted-foreground">{f.body}</div>
                             <div className="text-[13px] text-muted-foreground">{f.stack}</div>
@@ -118,9 +144,17 @@ export default function Builds() {
 
             <div className="mt-6 border-t border-border">
                 {rows.map((r) => (
-                    <div key={r.name} className="group relative flex flex-col md:flex-row gap-x-6 gap-y-1 py-3.5 -mx-3 px-3 rounded-lg border-b border-border md:items-baseline transition-colors hover:bg-raised/60">
-                        <div className="md:w-[140px] md:shrink-0 eyebrow text-xs">{r.tag}</div>
+                    <div key={r.name} className="group relative flex flex-col md:flex-row gap-x-6 gap-y-1 py-3.5 border-b border-border md:items-center transition-colors hover:bg-raised/60">
+                        <div className={`${r.screenshot ? "" : "hidden md:flex "}w-full md:w-[160px] shrink-0 aspect-[16/9] md:aspect-[16/10] overflow-hidden rounded-lg border border-border bg-raised flex items-center justify-center text-muted-foreground`}>
+                            {r.screenshot ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={`${basePath}/${r.screenshot}`} alt="" loading="lazy" className={pan} />
+                            ) : (
+                                <Cover code />
+                            )}
+                        </div>
                         <div className="min-w-0 flex-1">
+                            <div className="eyebrow text-xs">{r.tag}</div>
                             <a href={r.links[0].href} {...ext} className="font-bold group-hover:text-accent-hover transition-colors after:absolute after:inset-0 after:content-['']">{r.name}</a>
                             <span className="text-muted-foreground"> · {r.body}</span>
                         </div>

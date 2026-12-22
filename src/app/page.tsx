@@ -9,9 +9,9 @@ export default function Home() {
         <>
             <Hero />
             <SelectedWork />
+            <Experience />
             <Builds />
             <Teaching />
-            <Experience />
         </>
     );
 }

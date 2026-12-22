@@ -9,18 +9,19 @@ const stack = [
 ];
 
 const rowClass = "flex flex-col sm:flex-row gap-x-8 gap-y-2 py-5 border-b border-border";
-const dateClass = "sm:w-[180px] sm:shrink-0 text-sm text-muted-foreground";
+const dateClass = "sm:w-[180px] sm:shrink-0 text-[15px] font-semibold text-accent";
 
 export default function Experience() {
     return (
         <Reveal as="section" id="experience" className="mx-auto max-w-[1160px] px-6 sm:px-8 pt-20 scroll-mt-20">
-            <p className="eyebrow mb-5">Experience</p>
+            <p className="eyebrow mb-2">Experience</p>
+            <h2 className="mb-6 text-[32px] font-extrabold leading-[1.15]">Where I&apos;ve worked</h2>
             <div className="border-t border-border">
                 <div className={rowClass}>
                     <div className={dateClass}>Jul 2023 – Present</div>
                     <div className="min-w-0 flex-1">
-                        <div className="font-bold">AI Engineer II · Micron Semiconductor Asia</div>
-                        <div className="text-[15px] text-muted-foreground">
+                        <div className="text-lg font-bold">AI Engineer II · Micron Semiconductor Asia</div>
+                        <div className="mt-1 text-base text-foreground/85">
                             ML and LLM systems for fab engineers. Led a 6-person CV team across 4 countries.
                         </div>
                     </div>
@@ -28,8 +29,8 @@ export default function Experience() {
                 <div className={rowClass}>
                     <div className={dateClass}>Aug 2022 – Jul 2023</div>
                     <div className="min-w-0 flex-1">
-                        <div className="font-bold">Software Engineer · Angsana Technology</div>
-                        <div className="text-[15px] text-muted-foreground">
+                        <div className="text-lg font-bold">Software Engineer · Angsana Technology</div>
+                        <div className="mt-1 text-base text-foreground/85">
                             Full-stack on MPA Singapore&apos;s digitalisation platform. Ran client demos on their bunker ships.
                         </div>
                     </div>
