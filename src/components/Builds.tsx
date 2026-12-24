@@ -71,8 +71,20 @@ const features = [
 
 const rows = [
     {
+        tag: "Multiplayer game",
+        name: "Poker Tilt",
+        stack: "TypeScript · React · Cloudflare Durable Objects · Neon Postgres",
+        screenshot: "projects/poker-tilt-scroll.jpg",
+        body: "Real-time Texas Hold'em with friends and voice chat, built on WebSockets and WebRTC.",
+        links: [
+            { label: "Live app", href: "https://poker-tilt-server.shaokiat-930.workers.dev" },
+            { label: "Docs", href: "https://poker-tilt-docs.shaokiat-930.workers.dev/" },
+        ],
+    },
+    {
         tag: "Builder event",
         name: "Eggonomics",
+        stack: "Next.js · Supabase · Apify · OpenRouter",
         screenshot: "projects/eggonomics-scroll.jpg",
         body: "Meal planner on real supermarket prices. Built solo in 90 minutes at Supabase Builder Day.",
         links: [
@@ -83,6 +95,7 @@ const rows = [
     {
         tag: "Builder event",
         name: "Tilt Tamer",
+        stack: "TypeScript · React · Vite",
         screenshot: "projects/tilt-tamer-scroll.jpg",
         body: "Preflop poker trainer. Built in one evening at AdaL Build Night.",
         links: [
@@ -93,6 +106,7 @@ const rows = [
     {
         tag: "Open source",
         name: "agentic-cookbook",
+        stack: "Python · LiteLLM · Pydantic · Streamlit",
         body: "Agent patterns on raw tool-use APIs, with runnable examples.",
         links: [{ label: "Code", href: "https://github.com/shaokiat/agentic-cookbook" }],
     },
@@ -157,6 +171,7 @@ export default function Builds() {
                             <div className="eyebrow">{r.tag}</div>
                             <a href={r.links[0].href} {...ext} className="font-bold group-hover:text-accent-hover transition-colors after:absolute after:inset-0 after:content-['']">{r.name}</a>
                             <span className="text-muted-foreground"> · {r.body}</span>
+                            <div className="text-[13px] text-muted-foreground">{r.stack}</div>
                         </div>
                         <div className="flex gap-4 text-sm font-semibold">
                             {r.links.map((l) => (
